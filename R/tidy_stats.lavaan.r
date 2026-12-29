@@ -3,7 +3,7 @@
 tidy_stats.lavaan <- function(x, args = NULL) {
   analysis <- list()
 
-  if (x@Options$model.type == "cfa") {
+  if (lavaan::lavInspect(x, "options")$model.type == "cfa") {
     analysis$method <- "Confirmatory factor analysis"
   } else {
     analysis$method <- "Structual equation model"
@@ -29,32 +29,32 @@ tidy_stats.lavaan <- function(x, args = NULL) {
   # Model Test User Model
   group <- list(name = "Model Test User Model")
 
-  statistics <- add_statistic(list(), "k", x@Fit@npar)
+  statistics <- add_statistic(list(), "k", lavaan::lavInspect(x, "npar"))
 
-  if (methods::slot(x@Model, "multilevel")) {
+  if ((lavaan::lavInspect(x, "nlevels") > 1L)) {
     statistics <- statistics |>
       add_statistic(
-        "observations", x@Data@Lp[[1]]$nclusters[[1]],
+        "observations", lavaan::lavTech(x, "nobs")[[1]],
         symbol = "n"
       ) |>
-      add_statistic("clusters", x@Data@Lp[[1]]$nclusters[[2]],
+      add_statistic("clusters", lavaan::lavTech(x, "nclusters")[[1]],
         symbol = "n", subscript = "cluster"
       )
   } else {
     statistics <- add_statistic(
       statistics,
-      "observations", sum(unlist(x@Data@nobs)), "n"
+      "observations", sum(unlist(lavaan::lavTech(x, "nobs"))), "n"
     )
   }
 
   statistics <- statistics |>
     add_statistic(
       "statistic",
-      x@test$standard$stat,
+      lavaan::lavInspect(x, "test")$standard$stat,
       paste0(intToUtf8(0x03c7), intToUtf8(0x00b2))
     ) |>
-    add_statistic("df", x@test$standard$df) |>
-    add_statistic("p", x@test$standard$pvalue)
+    add_statistic("df", lavaan::lavInspect(x, "test")$standard$df) |>
+    add_statistic("p", lavaan::lavInspect(x, "test")$standard$pvalue)
 
   group$statistics <- statistics
 
@@ -113,15 +113,15 @@ tidy_stats.lavaan <- function(x, args = NULL) {
     analysis$groups <- append(analysis$groups, list(group))
   }
 
-  if (methods::slot(x@Model, "multilevel")) {
+  if ((lavaan::lavInspect(x, "nlevels") > 1L)) {
     group_levels <- list(name = "Levels")
 
-    for (l in 1:x@Data@nlevels) {
-      group <- list(name = x@Data@block.label[l])
+    for (l in 1:lavaan::lavInspect(x, "nlevels")) {
+      group <- list(name = lavaan::lavInspect(x, "level.label")[l])
 
       level_pe <- summary$pe[summary$pe$level == l, ]
 
-      if (x@Data@ngroups > 1) {
+      if (lavaan::lavInspect(x, "ngroups") > 1) {
         group <- add_group(group, x, level_pe)
       } else {
         group <- add_parameter_estimates(group, level_pe)
@@ -130,7 +130,7 @@ tidy_stats.lavaan <- function(x, args = NULL) {
     }
     analysis$groups <- append(analysis$groups, list(group_levels))
   } else {
-    if (x@Data@ngroups > 1) {
+    if (lavaan::lavInspect(x, "ngroups") > 1) {
       analysis <- add_group(analysis, x, summary$pe)
     } else {
       analysis <- add_parameter_estimates(analysis, summary$pe)
@@ -146,17 +146,17 @@ tidy_stats.lavaan <- function(x, args = NULL) {
 add_group <- function(list, x, pe) {
   group_groups <- list(name = "Groups")
 
-  for (g in 1:x@Data@ngroups) {
-    group <- list(name = x@Data@group.label[g])
+  for (g in 1:lavaan::lavInspect(x, "ngroups")) {
+    group <- list(name = lavaan::lavInspect(x, "group.label")[g])
 
     # Model test user model
     group_model <- list(name = "Model Test User Model")
 
     group_model$statistics <- list() |>
-      add_statistic("n", x@Data@nobs[[g]]) |>
+      add_statistic("n", lavaan::lavTech(x, "nobs")[[g]]) |>
       add_statistic(
         "statistic",
-        x@test$standard$stat.group[[g]],
+        lavaan::lavInspect(x, "test")$standard$stat.group[[g]],
         paste0(intToUtf8(0x03c7), intToUtf8(0x00b2))
       )
 
