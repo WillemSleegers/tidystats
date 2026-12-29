@@ -249,6 +249,40 @@ test_that("lavaan mediation works", {
   expect_estimates(result, "Defined parameters", pe[pe$op == ":=", ])
 })
 
+test_that("lavaan defined parameters work with groups and levels", {
+  skip_if_not_installed("lavaan", "0.6-17")
+
+  model_groups <- lavaan::sem(
+    "
+      x3 ~ c(b1, b2)*x2
+      x2 ~ c(a1, a2)*x1
+      ab1 := a1*b1
+      ab2 := a2*b2
+      difference := ab1 - ab2
+    ",
+    data = lavaan::HolzingerSwineford1939, group = "school"
+  )
+  model_levels <- lavaan::sem(
+    "
+      level: 1
+      y1 ~ w*x1
+      level: 2
+      y1 ~ b*w1
+      difference := b - w
+    ",
+    data = lavaan::Demo.twolevel, cluster = "cluster"
+  )
+
+  for (model in list(model_groups, model_levels)) {
+    pe <- lavaan::parameterEstimates(model, standardized = TRUE)
+    result <- tidy_stats(model)
+    names <- vapply(result$groups, function(group) group$name, character(1))
+
+    expect_equal(sum(names == "Defined parameters"), 1)
+    expect_estimates(result, "Defined parameters", pe[pe$op == ":=", ])
+  }
+})
+
 test_that("lavaan two-level works", {
   skip_if_not_installed("lavaan", "0.6-17")
 

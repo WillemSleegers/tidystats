@@ -12,6 +12,7 @@
 * Fixed an error in `tidy_stats()` for lavaan models with ordered data.
 * Fixed the number of observations and clusters of two-level lavaan models with multiple groups, which only included the first group.
 * Fixed missing parameter estimates for lavaan models that name the groups or levels in the model syntax (e.g., `group: A` or `level: within`).
+* Fixed missing defined parameters (`:=`) for lavaan models with multiple groups or levels.
 
 ## Internal changes
 

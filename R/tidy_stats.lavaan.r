@@ -138,6 +138,19 @@ tidy_stats.lavaan <- function(x, args = NULL) {
     }
   }
 
+  # Defined parameters do not belong to a specific group or level, so add them
+  # separately if the other parameters are split by group or level
+  if (
+    lavaan::lavInspect(x, "nlevels") > 1L ||
+      lavaan::lavInspect(x, "ngroups") > 1L
+  ) {
+    def_pars <- pe[pe$op == ":=", ]
+
+    if (nrow(def_pars) > 0) {
+      analysis <- add_defined_parameters(analysis, def_pars)
+    }
+  }
+
   # Additional information
   analysis$estimator <- lavaan::lavInspect(x, "options")$estimator
 
