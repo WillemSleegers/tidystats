@@ -122,12 +122,10 @@ tidy_stats.lavaan <- function(x, args = NULL) {
     for (l in 1:lavaan::lavInspect(x, "nlevels")) {
       group <- list(name = lavaan::lavInspect(x, "level.label")[l])
 
-      level_pe <- pe[pe$level == l, ]
-
       if (lavaan::lavInspect(x, "ngroups") > 1) {
-        group <- add_group(group, x, level_pe)
+        group <- add_group(group, x, pe, level = l)
       } else {
-        group <- add_parameter_estimates(group, level_pe)
+        group <- add_parameter_estimates(group, pe[pe$block == l, ])
       }
       group_levels$groups <- append(group_levels$groups, list(group))
     }
@@ -159,7 +157,12 @@ get_fit_measures <- function(x) {
   )
 }
 
-add_group <- function(list, x, pe) {
+# Select the parameters by block number rather than by the group and level
+# columns. Those columns contain labels if the model syntax does (e.g.,
+# "group: A"), and lavaan matches the groups in the syntax to the groups in the
+# data by position, not by label. Blocks are ordered by group, then by level.
+add_group <- function(list, x, pe, level = 1) {
+  nlevels <- lavaan::lavInspect(x, "nlevels")
   group_groups <- list(name = "Groups")
 
   for (g in 1:lavaan::lavInspect(x, "ngroups")) {
@@ -179,7 +182,7 @@ add_group <- function(list, x, pe) {
     group$groups <- append(group$groups, list(group_model))
 
     # Parameter estimates
-    group_pe <- pe[pe$group == g, ]
+    group_pe <- pe[pe$block == (g - 1) * nlevels + level, ]
     group <- add_parameter_estimates(group, group_pe)
     group_groups$groups <- append(group_groups$groups, list(group))
   }
