@@ -243,6 +243,7 @@ test_that("lavaan mediation works", {
   result <- tidy_stats(model)
   pe <- lavaan::parameterEstimates(model, standardized = TRUE)
 
+  expect_equal(result$method, "Structural equation model")
   expect_model_test(result, model)
   expect_estimates(result, "Regressions", pe[pe$op == "~", ])
   expect_estimates(result, "Defined parameters", pe[pe$op == ":=", ])

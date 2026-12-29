@@ -6,7 +6,7 @@ tidy_stats.lavaan <- function(x, args = NULL) {
   if (lavaan::lavInspect(x, "options")$model.type == "cfa") {
     analysis$method <- "Confirmatory factor analysis"
   } else {
-    analysis$method <- "Structual equation model"
+    analysis$method <- "Structural equation model"
   }
 
   fit_measures <- TRUE
