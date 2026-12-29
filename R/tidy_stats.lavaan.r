@@ -31,19 +31,16 @@ tidy_stats.lavaan <- function(x, args = NULL) {
 
   statistics <- add_statistic(list(), "k", lavaan::lavInspect(x, "npar"))
 
-  if ((lavaan::lavInspect(x, "nlevels") > 1L)) {
-    statistics <- statistics |>
-      add_statistic(
-        "observations", lavaan::lavTech(x, "nobs")[[1]],
-        symbol = "n"
-      ) |>
-      add_statistic("clusters", lavaan::lavTech(x, "nclusters")[[1]],
-        symbol = "n", subscript = "cluster"
-      )
-  } else {
+  statistics <- add_statistic(
+    statistics,
+    "observations", sum(unlist(lavaan::lavTech(x, "nobs"))), "n"
+  )
+
+  if (lavaan::lavInspect(x, "nlevels") > 1L) {
     statistics <- add_statistic(
       statistics,
-      "observations", sum(unlist(lavaan::lavTech(x, "nobs"))), "n"
+      "clusters", sum(unlist(lavaan::lavTech(x, "nclusters"))),
+      symbol = "n", subscript = "cluster"
     )
   }
 
