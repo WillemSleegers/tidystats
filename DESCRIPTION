@@ -34,7 +34,7 @@ Suggests:
     irr,
     psych,
     testthat,
-    lavaan,
+    lavaan (>= 0.6-17),
     nlme
 VignetteBuilder: knitr
 Config/roxygen2/version: 8.0.0

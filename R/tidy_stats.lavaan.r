@@ -21,9 +21,13 @@ tidy_stats.lavaan <- function(x, args = NULL) {
     }
   }
 
-  summary <- lavaan::summary(
+  # Use the same settings as lavaan's summary(), so that the parameters match
+  # those in the printed output
+  pe <- lavaan::parameterEstimates(
     x,
-    fit.measures = fit_measures, standardized = standardized
+    standardized = standardized,
+    remove.system.eq = TRUE, remove.eq = TRUE, remove.ineq = TRUE,
+    remove.def = FALSE, remove.unused = TRUE
   )
 
   # Model Test User Model
@@ -63,7 +67,7 @@ tidy_stats.lavaan <- function(x, args = NULL) {
 
     # As a list, so that measures lavaan does not provide (e.g., the
     # log-likelihood of models with ordered data) are NULL and get skipped
-    fit <- as.list(summary$fit)
+    fit <- as.list(get_fit_measures(x))
 
     group$statistics <- list() |>
       add_statistic("Comparative fit index", fit[["cfi"]], symbol = "CFI") |>
@@ -112,13 +116,13 @@ tidy_stats.lavaan <- function(x, args = NULL) {
     analysis$groups <- append(analysis$groups, list(group))
   }
 
-  if ((lavaan::lavInspect(x, "nlevels") > 1L)) {
+  if (lavaan::lavInspect(x, "nlevels") > 1L) {
     group_levels <- list(name = "Levels")
 
     for (l in 1:lavaan::lavInspect(x, "nlevels")) {
       group <- list(name = lavaan::lavInspect(x, "level.label")[l])
 
-      level_pe <- summary$pe[summary$pe$level == l, ]
+      level_pe <- pe[pe$level == l, ]
 
       if (lavaan::lavInspect(x, "ngroups") > 1) {
         group <- add_group(group, x, level_pe)
@@ -130,16 +134,29 @@ tidy_stats.lavaan <- function(x, args = NULL) {
     analysis$groups <- append(analysis$groups, list(group_levels))
   } else {
     if (lavaan::lavInspect(x, "ngroups") > 1) {
-      analysis <- add_group(analysis, x, summary$pe)
+      analysis <- add_group(analysis, x, pe)
     } else {
-      analysis <- add_parameter_estimates(analysis, summary$pe)
+      analysis <- add_parameter_estimates(analysis, pe)
     }
   }
 
   # Additional information
-  analysis$estimator <- summary$optim$estimator
+  analysis$estimator <- lavaan::lavInspect(x, "options")$estimator
 
   return(analysis)
+}
+
+# fitMeasures() throws an error when there are no fit measures (e.g., because
+# the model did not converge). Turn it into a warning, like lavaan's summary(),
+# so that the rest of the output is still saved.
+get_fit_measures <- function(x) {
+  tryCatch(
+    lavaan::fitMeasures(x),
+    error = function(e) {
+      warning("Fit measures not available: ", conditionMessage(e), call. = FALSE)
+      NULL
+    }
+  )
 }
 
 add_group <- function(list, x, pe) {
