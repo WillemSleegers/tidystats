@@ -1,3 +1,22 @@
+# tidystats 0.7.2
+
+## Changes
+
+* Updated `tidy_stats()` for lavaan models to only use lavaan's public functions, in preparation for lavaan 2.0. Thanks to Yves Rosseel for providing a patch. This requires lavaan 0.6-17 or later.
+* The number of parameters (`k`) of lavaan models with `efa()` blocks now matches the number of model parameters printed by lavaan. Previously, the rotation constraints were subtracted.
+* The levels of two-level lavaan models with multiple groups are now named after the level only (e.g., "within" instead of "g1.within").
+
+## Bug fixes
+
+* Fixed an error in `tidy_stats()` for lavaan models with ordered data.
+* Fixed the number of observations and clusters of two-level lavaan models with multiple groups, which only included the first group.
+* Fixed missing parameter estimates for lavaan models that name the groups or levels in the model syntax (e.g., `group: A` or `level: within`).
+
+## Internal changes
+
+* Added tests for lavaan models.
+* Removed the `methods` dependency.
+
 # tidystats 0.7.1
 
 ## Internal changes
