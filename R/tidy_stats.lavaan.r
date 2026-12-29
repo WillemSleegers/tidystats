@@ -64,7 +64,9 @@ tidy_stats.lavaan <- function(x, args = NULL) {
   if (fit_measures) {
     group <- list(name = "Fit measures")
 
-    fit <- summary$fit
+    # As a list, so that measures lavaan does not provide (e.g., the
+    # log-likelihood of models with ordered data) are NULL and get skipped
+    fit <- as.list(summary$fit)
 
     group$statistics <- list() |>
       add_statistic("Comparative fit index", fit[["cfi"]], symbol = "CFI") |>
