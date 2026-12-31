@@ -18,6 +18,10 @@
     ]
   },
   {
+    "package": "brms",
+    "functions": ["brm()"]
+  },
+  {
     "package": "effectsize",
     "functions": ["cohens_d()", "hedges_g()", "glass_delta()"]
   },
@@ -47,12 +51,24 @@
     "functions": ["icc()"]
   },
   {
+    "package": "lavaan",
+    "functions": ["cfa()", "sem()", "growth()", "lavaan()"]
+  },
+  {
     "package": "lme4",
     "functions": ["lmer()", "anova()"]
   },
   {
     "package": "lmerTest",
     "functions": ["lmer()", "anova()"]
+  },
+  {
+    "package": "nlme",
+    "functions": ["lme()", "nlme()", "gls()", "gnls()", "anova()"]
+  },
+  {
+    "package": "psych",
+    "functions": ["alpha()", "corr.test()", "mardia()", "ICC()"]
   },
   {
     "package": "tidystats",

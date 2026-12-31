@@ -10,19 +10,6 @@ HS_model <- "
   speed   =~ x7 + x8 + x9
 "
 
-find_group <- function(x, name) {
-  names <- vapply(x$groups, function(group) group$name, character(1))
-  x$groups[[match(name, names)]]
-}
-
-find_value <- function(x, name) {
-  names <- vapply(x$statistics, function(stat) stat$name, character(1))
-  if (!name %in% names) {
-    return(NULL)
-  }
-  as.numeric(x$statistics[[match(name, names)]]$value)
-}
-
 # Check the statistics of each parameter against a parameter table
 expect_estimates <- function(x, name, pe) {
   groups <- find_group(x, name)$groups

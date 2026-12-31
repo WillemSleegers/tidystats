@@ -20,15 +20,25 @@ statistics <- statistics |>
 summary(lme_fm1)
 summary(lme_fm2)
 
-
-lme(
-  distance ~ age,
-  random = ~ 1 + age | Subject / Sex,
-  data = Orthodont
+# Correlation structure and variance function
+lme_fm3 <- lme(
+  distance ~ Sex * I(age - 11),
+  data = Orthodont,
+  random = ~ 1 | Subject,
+  correlation = corAR1(),
+  weights = varIdent(form = ~ 1 | Sex)
 )
 
+# Nested grouping factors
+lme_fm4 <- lme(
+  pixel ~ day + I(day^2),
+  data = Pixel,
+  random = list(Dog = ~day, Side = ~1)
+)
 
-
+statistics <- statistics |>
+  add_stats(lme_fm3) |>
+  add_stats(lme_fm4)
 
 # nlme() ------------------------------------------------------------------
 
@@ -48,7 +58,7 @@ temp <- tidy_stats(nlme_fm1)
 temp <- tidy_stats(nlme_fm2)
 
 # Add stats
-results <- results |>
+statistics <- statistics |>
   add_stats(nlme_fm1) |>
   add_stats(nlme_fm2)
 
@@ -68,9 +78,18 @@ temp <- tidy_stats(gls_fm1)
 temp <- tidy_stats(gls_fm2)
 
 # Add stats
-results <- results |>
+statistics <- statistics |>
   add_stats(gls_fm1) |>
   add_stats(gls_fm2)
+
+# gnls() ------------------------------------------------------------------
+
+gnls_fm1 <- gnls(weight ~ SSlogis(Time, Asym, xmid, scal),
+  data = Soybean,
+  weights = varPower()
+)
+
+statistics <- add_stats(statistics, gnls_fm1)
 
 # anova() -----------------------------------------------------------------
 
@@ -138,16 +157,16 @@ temp <- tidy_stats(anova_fm2BW)
 temp <- tidy_stats(anova_fm1_fm3_fm2)
 
 # Add stats
-results <- results %>%
-  add_stats(anova_fm1) %>%
-  add_stats(anova_fm1_fm2) %>%
-  add_stats(anova_fm10_fm20) %>%
-  add_stats(anova_fm20_fm30) %>%
-  add_stats(anova_fm30_fm40) %>%
-  add_stats(anova_fm30_fm40_no_test) %>%
-  add_stats(anova_fm2BW) %>%
+statistics <- statistics |>
+  add_stats(anova_fm1) |>
+  add_stats(anova_fm1_fm2) |>
+  add_stats(anova_fm10_fm20) |>
+  add_stats(anova_fm20_fm30) |>
+  add_stats(anova_fm30_fm40) |>
+  add_stats(anova_fm30_fm40_no_test) |>
+  add_stats(anova_fm2BW) |>
   add_stats(anova_fm1_fm3_fm2)
 
 # Write stats -------------------------------------------------------------
 
-write_stats(results, "dev/data/nlme.json")
+write_stats(statistics, "dev/data/nlme.json")

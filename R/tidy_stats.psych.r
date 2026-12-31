@@ -240,7 +240,7 @@ tidy_stats_psych_corr_test <- function(x) {
   analysis <- list(method = "Correlation")
 
   if (x$sym) {
-    pairs <- t(combn(rownames(x$r), 2))
+    pairs <- t(utils::combn(rownames(x$r), 2))
   } else {
     pairs <- expand.grid(rownames(x$r), colnames(x$r))
   }

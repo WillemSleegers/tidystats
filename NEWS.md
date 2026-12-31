@@ -6,6 +6,8 @@
 * The number of parameters (`k`) of lavaan models with `efa()` blocks now matches the number of model parameters printed by lavaan. Previously, the rotation constraints were subtracted.
 * The levels of two-level lavaan models with multiple groups are now named after the level only (e.g., "within" instead of "g1.within").
 * Fixed a typo in the method name of structural equation models ("Structual equation model").
+* `tidy_stats()` for `lme()`, `nlme()`, and `gls()` models from the nlme package now also returns the model formula, the estimator (REML or ML), the number of observations per grouping factor, and the parameters of correlation structures (e.g., `corAR1()`) and variance functions (e.g., `varIdent()`). The random effects have the same structure as those of lme4 models.
+* Added support for `gnls()` from the nlme package.
 
 ## Bug fixes
 
@@ -13,11 +15,18 @@
 * Fixed the number of observations and clusters of two-level lavaan models with multiple groups, which only included the first group.
 * Fixed missing parameter estimates for lavaan models that name the groups or levels in the model syntax (e.g., `group: A` or `level: within`).
 * Fixed missing defined parameters (`:=`) for lavaan models with multiple groups or levels.
+* Fixed `tidy_stats()` for `lme()`, `nlme()`, `gls()`, and `anova()` from the nlme package, which returned an error.
+* Fixed the missing degrees of freedom of F-tests by `anova()` from the nlme package.
 
 ## Internal changes
 
-* Added tests for lavaan models.
+* Added tests for lavaan and nlme models.
+* Removed the list of global variables, which hid errors from `R CMD check`.
 * Removed the `methods` dependency.
+
+## Documentation
+
+* Added brms, lavaan, nlme, and psych to the list of supported functions.
 
 # tidystats 0.7.1
 

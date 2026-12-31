@@ -1,0 +1,2777 @@
+{
+  "lme_fm1": {
+    "name": "distance ~ age",
+    "method": "Linear mixed-effects model",
+    "estimator": "REML",
+    "groups": [
+      {
+        "name": "Model",
+        "statistics": [
+          {
+            "name": "N",
+            "value": 108
+          },
+          {
+            "name": "AIC",
+            "value": 460.636686
+          },
+          {
+            "name": "BIC",
+            "value": 484.607638
+          },
+          {
+            "name": "log likelihood",
+            "symbol": "l",
+            "value": -221.318343
+          },
+          {
+            "name": "sigma",
+            "symbol": "s",
+            "subscript": "res.",
+            "value": 1.31004
+          }
+        ]
+      },
+      {
+        "name": "Random effects",
+        "groups": [
+          {
+            "name": "Subject",
+            "statistics": [
+              {
+                "name": "N",
+                "value": 27
+              }
+            ],
+            "groups": [
+              {
+                "name": "Variances",
+                "groups": [
+                  {
+                    "name": "(Intercept)",
+                    "statistics": [
+                      {
+                        "name": "standard deviation",
+                        "symbol": "SD",
+                        "value": 1.645473
+                      },
+                      {
+                        "name": "variance",
+                        "symbol": "var",
+                        "value": 2.707582
+                      }
+                    ]
+                  },
+                  {
+                    "name": "age",
+                    "statistics": [
+                      {
+                        "name": "standard deviation",
+                        "symbol": "SD",
+                        "value": 0.160111
+                      },
+                      {
+                        "name": "variance",
+                        "symbol": "var",
+                        "value": 0.025636
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Correlations",
+                "groups": [
+                  {
+                    "names": [
+                      {
+                        "name": "(Intercept)"
+                      },
+                      {
+                        "name": "age"
+                      }
+                    ],
+                    "statistics": [
+                      {
+                        "name": "correlation",
+                        "symbol": "r",
+                        "value": -0.60934
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Sex %in% Subject",
+            "statistics": [
+              {
+                "name": "N",
+                "value": 27
+              }
+            ],
+            "groups": [
+              {
+                "name": "Variances",
+                "groups": [
+                  {
+                    "name": "(Intercept)",
+                    "statistics": [
+                      {
+                        "name": "standard deviation",
+                        "symbol": "SD",
+                        "value": 1.645452
+                      },
+                      {
+                        "name": "variance",
+                        "symbol": "var",
+                        "value": 2.707513
+                      }
+                    ]
+                  },
+                  {
+                    "name": "age",
+                    "statistics": [
+                      {
+                        "name": "standard deviation",
+                        "symbol": "SD",
+                        "value": 0.160106
+                      },
+                      {
+                        "name": "variance",
+                        "symbol": "var",
+                        "value": 0.025634
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Correlations",
+                "groups": [
+                  {
+                    "names": [
+                      {
+                        "name": "(Intercept)"
+                      },
+                      {
+                        "name": "age"
+                      }
+                    ],
+                    "statistics": [
+                      {
+                        "name": "correlation",
+                        "symbol": "r",
+                        "value": -0.609327
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Residual",
+            "statistics": [
+              {
+                "name": "standard deviation",
+                "symbol": "SD",
+                "value": 1.31004
+              },
+              {
+                "name": "variance",
+                "symbol": "var",
+                "value": 1.716204
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Fixed effects",
+        "groups": [
+          {
+            "name": "Coefficients",
+            "groups": [
+              {
+                "name": "(Intercept)",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": 16.761111
+                  },
+                  {
+                    "name": "SE",
+                    "value": 0.775246
+                  },
+                  {
+                    "name": "df",
+                    "value": 80
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": 21.620373
+                  },
+                  {
+                    "name": "p",
+                    "value": 3.737347e-35
+                  }
+                ]
+              },
+              {
+                "name": "age",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": 0.660185
+                  },
+                  {
+                    "name": "SE",
+                    "value": 0.071253
+                  },
+                  {
+                    "name": "df",
+                    "value": 80
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": 9.265332
+                  },
+                  {
+                    "name": "p",
+                    "value": 2.645964e-14
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Correlations",
+            "groups": [
+              {
+                "names": [
+                  {
+                    "name": "(Intercept)"
+                  },
+                  {
+                    "name": "age"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": -0.848151
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package": {
+      "name": "nlme",
+      "version": "3.1-171"
+    }
+  },
+  "lme_fm2": {
+    "name": "distance ~ age + Sex",
+    "method": "Linear mixed-effects model",
+    "estimator": "REML",
+    "groups": [
+      {
+        "name": "Model",
+        "statistics": [
+          {
+            "name": "N",
+            "value": 108
+          },
+          {
+            "name": "AIC",
+            "value": 447.512508
+          },
+          {
+            "name": "BIC",
+            "value": 460.78231
+          },
+          {
+            "name": "log likelihood",
+            "symbol": "l",
+            "value": -218.756254
+          },
+          {
+            "name": "sigma",
+            "symbol": "s",
+            "subscript": "res.",
+            "value": 1.431592
+          }
+        ]
+      },
+      {
+        "name": "Random effects",
+        "groups": [
+          {
+            "name": "Subject",
+            "statistics": [
+              {
+                "name": "N",
+                "value": 27
+              }
+            ],
+            "groups": [
+              {
+                "name": "Variances",
+                "groups": [
+                  {
+                    "name": "(Intercept)",
+                    "statistics": [
+                      {
+                        "name": "standard deviation",
+                        "symbol": "SD",
+                        "value": 1.807425
+                      },
+                      {
+                        "name": "variance",
+                        "symbol": "var",
+                        "value": 3.266784
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Residual",
+            "statistics": [
+              {
+                "name": "standard deviation",
+                "symbol": "SD",
+                "value": 1.431592
+              },
+              {
+                "name": "variance",
+                "symbol": "var",
+                "value": 2.049456
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Fixed effects",
+        "groups": [
+          {
+            "name": "Coefficients",
+            "groups": [
+              {
+                "name": "(Intercept)",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": 17.706713
+                  },
+                  {
+                    "name": "SE",
+                    "value": 0.833922
+                  },
+                  {
+                    "name": "df",
+                    "value": 80
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": 21.233044
+                  },
+                  {
+                    "name": "p",
+                    "value": 1.283974e-34
+                  }
+                ]
+              },
+              {
+                "name": "age",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": 0.660185
+                  },
+                  {
+                    "name": "SE",
+                    "value": 0.061606
+                  },
+                  {
+                    "name": "df",
+                    "value": 80
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": 10.716263
+                  },
+                  {
+                    "name": "p",
+                    "value": 3.952235e-17
+                  }
+                ]
+              },
+              {
+                "name": "SexFemale",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": -2.321023
+                  },
+                  {
+                    "name": "SE",
+                    "value": 0.761417
+                  },
+                  {
+                    "name": "df",
+                    "value": 25
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": -3.048294
+                  },
+                  {
+                    "name": "p",
+                    "value": 0.005375
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Correlations",
+            "groups": [
+              {
+                "names": [
+                  {
+                    "name": "(Intercept)"
+                  },
+                  {
+                    "name": "age"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": -0.812624
+                  }
+                ]
+              },
+              {
+                "names": [
+                  {
+                    "name": "(Intercept)"
+                  },
+                  {
+                    "name": "SexFemale"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": -0.371985
+                  }
+                ]
+              },
+              {
+                "names": [
+                  {
+                    "name": "age"
+                  },
+                  {
+                    "name": "SexFemale"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": 3.247701e-16
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package": {
+      "name": "nlme",
+      "version": "3.1-171"
+    }
+  },
+  "lme_fm3": {
+    "name": "distance ~ Sex * I(age - 11)",
+    "method": "Linear mixed-effects model",
+    "estimator": "REML",
+    "groups": [
+      {
+        "name": "Model",
+        "statistics": [
+          {
+            "name": "N",
+            "value": 108
+          },
+          {
+            "name": "AIC",
+            "value": 431.024373
+          },
+          {
+            "name": "BIC",
+            "value": 452.179501
+          },
+          {
+            "name": "log likelihood",
+            "symbol": "l",
+            "value": -207.512187
+          },
+          {
+            "name": "sigma",
+            "symbol": "s",
+            "subscript": "res.",
+            "value": 1.713821
+          }
+        ]
+      },
+      {
+        "name": "Random effects",
+        "groups": [
+          {
+            "name": "Subject",
+            "statistics": [
+              {
+                "name": "N",
+                "value": 27
+              }
+            ],
+            "groups": [
+              {
+                "name": "Variances",
+                "groups": [
+                  {
+                    "name": "(Intercept)",
+                    "statistics": [
+                      {
+                        "name": "standard deviation",
+                        "symbol": "SD",
+                        "value": 1.832403
+                      },
+                      {
+                        "name": "variance",
+                        "symbol": "var",
+                        "value": 3.357702
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Residual",
+            "statistics": [
+              {
+                "name": "standard deviation",
+                "symbol": "SD",
+                "value": 1.713821
+              },
+              {
+                "name": "variance",
+                "symbol": "var",
+                "value": 2.937183
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Correlation structure",
+        "groups": [
+          {
+            "name": "Phi",
+            "statistics": [
+              {
+                "name": "estimate",
+                "value": 0.077003
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Variance function",
+        "groups": [
+          {
+            "name": "Male",
+            "statistics": [
+              {
+                "name": "estimate",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "name": "Female",
+            "statistics": [
+              {
+                "name": "estimate",
+                "value": 0.461693
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Fixed effects",
+        "groups": [
+          {
+            "name": "Coefficients",
+            "groups": [
+              {
+                "name": "(Intercept)",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": 24.976884
+                  },
+                  {
+                    "name": "SE",
+                    "value": 0.511139
+                  },
+                  {
+                    "name": "df",
+                    "value": 79
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": 48.865152
+                  },
+                  {
+                    "name": "p",
+                    "value": 8.425602e-61
+                  }
+                ]
+              },
+              {
+                "name": "SexFemale",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": -2.329612
+                  },
+                  {
+                    "name": "SE",
+                    "value": 0.763182
+                  },
+                  {
+                    "name": "df",
+                    "value": 25
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": -3.052496
+                  },
+                  {
+                    "name": "p",
+                    "value": 0.005321
+                  }
+                ]
+              },
+              {
+                "name": "I(age - 11)",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": 0.782228
+                  },
+                  {
+                    "name": "SE",
+                    "value": 0.097385
+                  },
+                  {
+                    "name": "df",
+                    "value": 79
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": 8.032345
+                  },
+                  {
+                    "name": "p",
+                    "value": 7.540928e-12
+                  }
+                ]
+              },
+              {
+                "name": "SexFemale:I(age - 11)",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": -0.302075
+                  },
+                  {
+                    "name": "SE",
+                    "value": 0.111464
+                  },
+                  {
+                    "name": "df",
+                    "value": 79
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": -2.710066
+                  },
+                  {
+                    "name": "p",
+                    "value": 0.008248
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Correlations",
+            "groups": [
+              {
+                "names": [
+                  {
+                    "name": "(Intercept)"
+                  },
+                  {
+                    "name": "SexFemale"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": -0.669747
+                  }
+                ]
+              },
+              {
+                "names": [
+                  {
+                    "name": "(Intercept)"
+                  },
+                  {
+                    "name": "I(age - 11)"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": 1.225904e-16
+                  }
+                ]
+              },
+              {
+                "names": [
+                  {
+                    "name": "SexFemale"
+                  },
+                  {
+                    "name": "I(age - 11)"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": -2.583188e-16
+                  }
+                ]
+              },
+              {
+                "names": [
+                  {
+                    "name": "(Intercept)"
+                  },
+                  {
+                    "name": "SexFemale:I(age - 11)"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": -9.812159e-17
+                  }
+                ]
+              },
+              {
+                "names": [
+                  {
+                    "name": "SexFemale"
+                  },
+                  {
+                    "name": "SexFemale:I(age - 11)"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": 4.153972e-16
+                  }
+                ]
+              },
+              {
+                "names": [
+                  {
+                    "name": "I(age - 11)"
+                  },
+                  {
+                    "name": "SexFemale:I(age - 11)"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": -0.873687
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package": {
+      "name": "nlme",
+      "version": "3.1-171"
+    }
+  },
+  "lme_fm4": {
+    "name": "pixel ~ day + I(day^2)",
+    "method": "Linear mixed-effects model",
+    "estimator": "REML",
+    "groups": [
+      {
+        "name": "Model",
+        "statistics": [
+          {
+            "name": "N",
+            "value": 102
+          },
+          {
+            "name": "AIC",
+            "value": 841.210194
+          },
+          {
+            "name": "BIC",
+            "value": 861.971152
+          },
+          {
+            "name": "log likelihood",
+            "symbol": "l",
+            "value": -412.605097
+          },
+          {
+            "name": "sigma",
+            "symbol": "s",
+            "subscript": "res.",
+            "value": 8.989606
+          }
+        ]
+      },
+      {
+        "name": "Random effects",
+        "groups": [
+          {
+            "name": "Dog",
+            "statistics": [
+              {
+                "name": "N",
+                "value": 10
+              }
+            ],
+            "groups": [
+              {
+                "name": "Variances",
+                "groups": [
+                  {
+                    "name": "(Intercept)",
+                    "statistics": [
+                      {
+                        "name": "standard deviation",
+                        "symbol": "SD",
+                        "value": 28.369904
+                      },
+                      {
+                        "name": "variance",
+                        "symbol": "var",
+                        "value": 804.851443
+                      }
+                    ]
+                  },
+                  {
+                    "name": "day",
+                    "statistics": [
+                      {
+                        "name": "standard deviation",
+                        "symbol": "SD",
+                        "value": 1.84375
+                      },
+                      {
+                        "name": "variance",
+                        "symbol": "var",
+                        "value": 3.399416
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Correlations",
+                "groups": [
+                  {
+                    "names": [
+                      {
+                        "name": "(Intercept)"
+                      },
+                      {
+                        "name": "day"
+                      }
+                    ],
+                    "statistics": [
+                      {
+                        "name": "correlation",
+                        "symbol": "r",
+                        "value": -0.554722
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Side %in% Dog",
+            "statistics": [
+              {
+                "name": "N",
+                "value": 20
+              }
+            ],
+            "groups": [
+              {
+                "name": "Variances",
+                "groups": [
+                  {
+                    "name": "(Intercept)",
+                    "statistics": [
+                      {
+                        "name": "standard deviation",
+                        "symbol": "SD",
+                        "value": 16.824305
+                      },
+                      {
+                        "name": "variance",
+                        "symbol": "var",
+                        "value": 283.057248
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Residual",
+            "statistics": [
+              {
+                "name": "standard deviation",
+                "symbol": "SD",
+                "value": 8.989606
+              },
+              {
+                "name": "variance",
+                "symbol": "var",
+                "value": 80.813009
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Fixed effects",
+        "groups": [
+          {
+            "name": "Coefficients",
+            "groups": [
+              {
+                "name": "(Intercept)",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": 1073.339138
+                  },
+                  {
+                    "name": "SE",
+                    "value": 10.171686
+                  },
+                  {
+                    "name": "df",
+                    "value": 80
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": 105.522249
+                  },
+                  {
+                    "name": "p",
+                    "value": 1.208559e-87
+                  }
+                ]
+              },
+              {
+                "name": "day",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": 6.129597
+                  },
+                  {
+                    "name": "SE",
+                    "value": 0.879321
+                  },
+                  {
+                    "name": "df",
+                    "value": 80
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": 6.97083
+                  },
+                  {
+                    "name": "p",
+                    "value": 8.072532e-10
+                  }
+                ]
+              },
+              {
+                "name": "I(day^2)",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": -0.36735
+                  },
+                  {
+                    "name": "SE",
+                    "value": 0.033945
+                  },
+                  {
+                    "name": "df",
+                    "value": 80
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": -10.821792
+                  },
+                  {
+                    "name": "p",
+                    "value": 2.475692e-17
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Correlations",
+            "groups": [
+              {
+                "names": [
+                  {
+                    "name": "(Intercept)"
+                  },
+                  {
+                    "name": "day"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": -0.51702
+                  }
+                ]
+              },
+              {
+                "names": [
+                  {
+                    "name": "(Intercept)"
+                  },
+                  {
+                    "name": "I(day^2)"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": 0.186414
+                  }
+                ]
+              },
+              {
+                "names": [
+                  {
+                    "name": "day"
+                  },
+                  {
+                    "name": "I(day^2)"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": -0.667566
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package": {
+      "name": "nlme",
+      "version": "3.1-171"
+    }
+  },
+  "nlme_fm1": {
+    "name": "height ~ SSasymp(age, Asym, R0, lrc)",
+    "method": "Nonlinear mixed-effects model",
+    "estimator": "ML",
+    "groups": [
+      {
+        "name": "Model",
+        "statistics": [
+          {
+            "name": "N",
+            "value": 84
+          },
+          {
+            "name": "AIC",
+            "value": 239.485632
+          },
+          {
+            "name": "BIC",
+            "value": 251.639716
+          },
+          {
+            "name": "log likelihood",
+            "symbol": "l",
+            "value": -114.742816
+          },
+          {
+            "name": "sigma",
+            "symbol": "s",
+            "subscript": "res.",
+            "value": 0.718863
+          }
+        ]
+      },
+      {
+        "name": "Random effects",
+        "groups": [
+          {
+            "name": "Seed",
+            "statistics": [
+              {
+                "name": "N",
+                "value": 14
+              }
+            ],
+            "groups": [
+              {
+                "name": "Variances",
+                "groups": [
+                  {
+                    "name": "Asym",
+                    "statistics": [
+                      {
+                        "name": "standard deviation",
+                        "symbol": "SD",
+                        "value": 3.650642
+                      },
+                      {
+                        "name": "variance",
+                        "symbol": "var",
+                        "value": 13.327186
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Residual",
+            "statistics": [
+              {
+                "name": "standard deviation",
+                "symbol": "SD",
+                "value": 0.718863
+              },
+              {
+                "name": "variance",
+                "symbol": "var",
+                "value": 0.516763
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Fixed effects",
+        "groups": [
+          {
+            "name": "Coefficients",
+            "groups": [
+              {
+                "name": "Asym",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": 101.4496
+                  },
+                  {
+                    "name": "SE",
+                    "value": 2.461695
+                  },
+                  {
+                    "name": "df",
+                    "value": 68
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": 41.211277
+                  },
+                  {
+                    "name": "p",
+                    "value": 7.886727e-50
+                  }
+                ]
+              },
+              {
+                "name": "R0",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": -8.627331
+                  },
+                  {
+                    "name": "SE",
+                    "value": 0.31795
+                  },
+                  {
+                    "name": "df",
+                    "value": 68
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": -27.134198
+                  },
+                  {
+                    "name": "p",
+                    "value": 3.345312e-38
+                  }
+                ]
+              },
+              {
+                "name": "lrc",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": -3.233751
+                  },
+                  {
+                    "name": "SE",
+                    "value": 0.03427
+                  },
+                  {
+                    "name": "df",
+                    "value": 68
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": -94.360515
+                  },
+                  {
+                    "name": "p",
+                    "value": 7.814749e-74
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Correlations",
+            "groups": [
+              {
+                "names": [
+                  {
+                    "name": "Asym"
+                  },
+                  {
+                    "name": "R0"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": 0.70395
+                  }
+                ]
+              },
+              {
+                "names": [
+                  {
+                    "name": "Asym"
+                  },
+                  {
+                    "name": "lrc"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": -0.907779
+                  }
+                ]
+              },
+              {
+                "names": [
+                  {
+                    "name": "R0"
+                  },
+                  {
+                    "name": "lrc"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": -0.827102
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package": {
+      "name": "nlme",
+      "version": "3.1-171"
+    }
+  },
+  "nlme_fm2": {
+    "name": "height ~ SSasymp(age, Asym, R0, lrc)",
+    "method": "Nonlinear mixed-effects model",
+    "estimator": "ML",
+    "groups": [
+      {
+        "name": "Model",
+        "statistics": [
+          {
+            "name": "N",
+            "value": 84
+          },
+          {
+            "name": "AIC",
+            "value": 238.966226
+          },
+          {
+            "name": "BIC",
+            "value": 253.551127
+          },
+          {
+            "name": "log likelihood",
+            "symbol": "l",
+            "value": -113.483113
+          },
+          {
+            "name": "sigma",
+            "symbol": "s",
+            "subscript": "res.",
+            "value": 0.692
+          }
+        ]
+      },
+      {
+        "name": "Random effects",
+        "groups": [
+          {
+            "name": "Seed",
+            "statistics": [
+              {
+                "name": "N",
+                "value": 14
+              }
+            ],
+            "groups": [
+              {
+                "name": "Variances",
+                "groups": [
+                  {
+                    "name": "Asym",
+                    "statistics": [
+                      {
+                        "name": "standard deviation",
+                        "symbol": "SD",
+                        "value": 2.806185
+                      },
+                      {
+                        "name": "variance",
+                        "symbol": "var",
+                        "value": 7.874672
+                      }
+                    ]
+                  },
+                  {
+                    "name": "lrc",
+                    "statistics": [
+                      {
+                        "name": "standard deviation",
+                        "symbol": "SD",
+                        "value": 0.0345
+                      },
+                      {
+                        "name": "variance",
+                        "symbol": "var",
+                        "value": 0.00119
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Residual",
+            "statistics": [
+              {
+                "name": "standard deviation",
+                "symbol": "SD",
+                "value": 0.692
+              },
+              {
+                "name": "variance",
+                "symbol": "var",
+                "value": 0.478864
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Fixed effects",
+        "groups": [
+          {
+            "name": "Coefficients",
+            "groups": [
+              {
+                "name": "Asym",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": 101.852046
+                  },
+                  {
+                    "name": "SE",
+                    "value": 2.323983
+                  },
+                  {
+                    "name": "df",
+                    "value": 68
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": 43.826506
+                  },
+                  {
+                    "name": "p",
+                    "value": 1.396069e-51
+                  }
+                ]
+              },
+              {
+                "name": "R0",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": -8.590389
+                  },
+                  {
+                    "name": "SE",
+                    "value": 0.305844
+                  },
+                  {
+                    "name": "df",
+                    "value": 68
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": -28.087475
+                  },
+                  {
+                    "name": "p",
+                    "value": 3.864385e-39
+                  }
+                ]
+              },
+              {
+                "name": "lrc",
+                "statistics": [
+                  {
+                    "name": "estimate",
+                    "symbol": "b",
+                    "value": -3.240109
+                  },
+                  {
+                    "name": "SE",
+                    "value": 0.034502
+                  },
+                  {
+                    "name": "df",
+                    "value": 68
+                  },
+                  {
+                    "name": "statistic",
+                    "symbol": "t",
+                    "value": -93.911674
+                  },
+                  {
+                    "name": "p",
+                    "value": 1.07812e-73
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Correlations",
+            "groups": [
+              {
+                "names": [
+                  {
+                    "name": "Asym"
+                  },
+                  {
+                    "name": "R0"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": 0.727075
+                  }
+                ]
+              },
+              {
+                "names": [
+                  {
+                    "name": "Asym"
+                  },
+                  {
+                    "name": "lrc"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": -0.901793
+                  }
+                ]
+              },
+              {
+                "names": [
+                  {
+                    "name": "R0"
+                  },
+                  {
+                    "name": "lrc"
+                  }
+                ],
+                "statistics": [
+                  {
+                    "name": "correlation",
+                    "symbol": "r",
+                    "value": -0.795941
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package": {
+      "name": "nlme",
+      "version": "3.1-171"
+    }
+  },
+  "gls_fm1": {
+    "name": "follicles ~ sin(2 * pi * Time) + cos(2 * pi * Time)",
+    "method": "Linear model using generalized least squares",
+    "estimator": "REML",
+    "groups": [
+      {
+        "name": "Model",
+        "statistics": [
+          {
+            "name": "N",
+            "value": 308
+          },
+          {
+            "name": "AIC",
+            "value": 1571.454511
+          },
+          {
+            "name": "BIC",
+            "value": 1590.056069
+          },
+          {
+            "name": "log likelihood",
+            "symbol": "l",
+            "value": -780.727255
+          },
+          {
+            "name": "sigma",
+            "symbol": "s",
+            "subscript": "res.",
+            "value": 4.616172
+          },
+          {
+            "name": "residual df",
+            "symbol": "df",
+            "subscript": "res.",
+            "value": 305
+          }
+        ]
+      },
+      {
+        "name": "Coefficients",
+        "groups": [
+          {
+            "name": "(Intercept)",
+            "statistics": [
+              {
+                "name": "estimate",
+                "symbol": "b",
+                "value": 12.216398
+              },
+              {
+                "name": "SE",
+                "value": 0.664644
+              },
+              {
+                "name": "statistic",
+                "symbol": "t",
+                "value": 18.380373
+              },
+              {
+                "name": "p",
+                "value": 2.618737e-51
+              }
+            ]
+          },
+          {
+            "name": "sin(2 * pi * Time)",
+            "statistics": [
+              {
+                "name": "estimate",
+                "symbol": "b",
+                "value": -2.774712
+              },
+              {
+                "name": "SE",
+                "value": 0.645048
+              },
+              {
+                "name": "statistic",
+                "symbol": "t",
+                "value": -4.301561
+              },
+              {
+                "name": "p",
+                "value": 0.000023
+              }
+            ]
+          },
+          {
+            "name": "cos(2 * pi * Time)",
+            "statistics": [
+              {
+                "name": "estimate",
+                "symbol": "b",
+                "value": -0.899605
+              },
+              {
+                "name": "SE",
+                "value": 0.697538
+              },
+              {
+                "name": "statistic",
+                "symbol": "t",
+                "value": -1.289685
+              },
+              {
+                "name": "p",
+                "value": 0.198137
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Correlations",
+        "groups": [
+          {
+            "names": [
+              {
+                "name": "(Intercept)"
+              },
+              {
+                "name": "sin(2 * pi * Time)"
+              }
+            ],
+            "statistics": [
+              {
+                "name": "correlation",
+                "symbol": "r",
+                "value": -1.958171e-07
+              }
+            ]
+          },
+          {
+            "names": [
+              {
+                "name": "(Intercept)"
+              },
+              {
+                "name": "cos(2 * pi * Time)"
+              }
+            ],
+            "statistics": [
+              {
+                "name": "correlation",
+                "symbol": "r",
+                "value": -0.294173
+              }
+            ]
+          },
+          {
+            "names": [
+              {
+                "name": "sin(2 * pi * Time)"
+              },
+              {
+                "name": "cos(2 * pi * Time)"
+              }
+            ],
+            "statistics": [
+              {
+                "name": "correlation",
+                "symbol": "r",
+                "value": 1.661483e-07
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Correlation structure",
+        "groups": [
+          {
+            "name": "Phi",
+            "statistics": [
+              {
+                "name": "estimate",
+                "value": 0.753208
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package": {
+      "name": "nlme",
+      "version": "3.1-171"
+    }
+  },
+  "gls_fm2": {
+    "name": "follicles ~ sin(2 * pi * Time) + cos(2 * pi * Time)",
+    "method": "Linear model using generalized least squares",
+    "estimator": "REML",
+    "groups": [
+      {
+        "name": "Model",
+        "statistics": [
+          {
+            "name": "N",
+            "value": 308
+          },
+          {
+            "name": "AIC",
+            "value": 1570.925249
+          },
+          {
+            "name": "BIC",
+            "value": 1593.24712
+          },
+          {
+            "name": "log likelihood",
+            "symbol": "l",
+            "value": -779.462625
+          },
+          {
+            "name": "sigma",
+            "symbol": "s",
+            "subscript": "res.",
+            "value": 12.086392
+          },
+          {
+            "name": "residual df",
+            "symbol": "df",
+            "subscript": "res.",
+            "value": 305
+          }
+        ]
+      },
+      {
+        "name": "Coefficients",
+        "groups": [
+          {
+            "name": "(Intercept)",
+            "statistics": [
+              {
+                "name": "estimate",
+                "symbol": "b",
+                "value": 12.188244
+              },
+              {
+                "name": "SE",
+                "value": 0.681941
+              },
+              {
+                "name": "statistic",
+                "symbol": "t",
+                "value": 17.872881
+              },
+              {
+                "name": "p",
+                "value": 2.223569e-49
+              }
+            ]
+          },
+          {
+            "name": "sin(2 * pi * Time)",
+            "statistics": [
+              {
+                "name": "estimate",
+                "symbol": "b",
+                "value": -2.812537
+              },
+              {
+                "name": "SE",
+                "value": 0.654379
+              },
+              {
+                "name": "statistic",
+                "symbol": "t",
+                "value": -4.298024
+              },
+              {
+                "name": "p",
+                "value": 0.000023
+              }
+            ]
+          },
+          {
+            "name": "cos(2 * pi * Time)",
+            "statistics": [
+              {
+                "name": "estimate",
+                "symbol": "b",
+                "value": -0.82918
+              },
+              {
+                "name": "SE",
+                "value": 0.696227
+              },
+              {
+                "name": "statistic",
+                "symbol": "t",
+                "value": -1.190961
+              },
+              {
+                "name": "p",
+                "value": 0.234595
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Correlations",
+        "groups": [
+          {
+            "names": [
+              {
+                "name": "(Intercept)"
+              },
+              {
+                "name": "sin(2 * pi * Time)"
+              }
+            ],
+            "statistics": [
+              {
+                "name": "correlation",
+                "symbol": "r",
+                "value": 0.131877
+              }
+            ]
+          },
+          {
+            "names": [
+              {
+                "name": "(Intercept)"
+              },
+              {
+                "name": "cos(2 * pi * Time)"
+              }
+            ],
+            "statistics": [
+              {
+                "name": "correlation",
+                "symbol": "r",
+                "value": -0.256002
+              }
+            ]
+          },
+          {
+            "names": [
+              {
+                "name": "sin(2 * pi * Time)"
+              },
+              {
+                "name": "cos(2 * pi * Time)"
+              }
+            ],
+            "statistics": [
+              {
+                "name": "correlation",
+                "symbol": "r",
+                "value": -0.009933
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Correlation structure",
+        "groups": [
+          {
+            "name": "Phi",
+            "statistics": [
+              {
+                "name": "estimate",
+                "value": 0.763348
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Variance function",
+        "groups": [
+          {
+            "name": "power",
+            "statistics": [
+              {
+                "name": "estimate",
+                "value": -0.383808
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package": {
+      "name": "nlme",
+      "version": "3.1-171"
+    }
+  },
+  "gnls_fm1": {
+    "name": "weight ~ SSlogis(Time, Asym, xmid, scal)",
+    "method": "Nonlinear model using generalized least squares",
+    "estimator": "ML",
+    "groups": [
+      {
+        "name": "Model",
+        "statistics": [
+          {
+            "name": "N",
+            "value": 412
+          },
+          {
+            "name": "AIC",
+            "value": 983.794722
+          },
+          {
+            "name": "BIC",
+            "value": 1003.899839
+          },
+          {
+            "name": "log likelihood",
+            "symbol": "l",
+            "value": -486.897361
+          },
+          {
+            "name": "sigma",
+            "symbol": "s",
+            "subscript": "res.",
+            "value": 0.366275
+          },
+          {
+            "name": "residual df",
+            "symbol": "df",
+            "subscript": "res.",
+            "value": 409
+          }
+        ]
+      },
+      {
+        "name": "Coefficients",
+        "groups": [
+          {
+            "name": "Asym",
+            "statistics": [
+              {
+                "name": "estimate",
+                "symbol": "b",
+                "value": 17.356822
+              },
+              {
+                "name": "SE",
+                "value": 0.522688
+              },
+              {
+                "name": "statistic",
+                "symbol": "t",
+                "value": 33.20682
+              },
+              {
+                "name": "p",
+                "value": 3.639501e-118
+              }
+            ]
+          },
+          {
+            "name": "xmid",
+            "statistics": [
+              {
+                "name": "estimate",
+                "symbol": "b",
+                "value": 51.872316
+              },
+              {
+                "name": "SE",
+                "value": 0.591682
+              },
+              {
+                "name": "statistic",
+                "symbol": "t",
+                "value": 87.669252
+              },
+              {
+                "name": "p",
+                "value": 2.9868e-267
+              }
+            ]
+          },
+          {
+            "name": "scal",
+            "statistics": [
+              {
+                "name": "estimate",
+                "symbol": "b",
+                "value": 7.620525
+              },
+              {
+                "name": "SE",
+                "value": 0.139096
+              },
+              {
+                "name": "statistic",
+                "symbol": "t",
+                "value": 54.786167
+              },
+              {
+                "name": "p",
+                "value": 1.815123e-190
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Correlations",
+        "groups": [
+          {
+            "names": [
+              {
+                "name": "Asym"
+              },
+              {
+                "name": "xmid"
+              }
+            ],
+            "statistics": [
+              {
+                "name": "correlation",
+                "symbol": "r",
+                "value": 0.787493
+              }
+            ]
+          },
+          {
+            "names": [
+              {
+                "name": "Asym"
+              },
+              {
+                "name": "scal"
+              }
+            ],
+            "statistics": [
+              {
+                "name": "correlation",
+                "symbol": "r",
+                "value": 0.484831
+              }
+            ]
+          },
+          {
+            "names": [
+              {
+                "name": "xmid"
+              },
+              {
+                "name": "scal"
+              }
+            ],
+            "statistics": [
+              {
+                "name": "correlation",
+                "symbol": "r",
+                "value": 0.842139
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Variance function",
+        "groups": [
+          {
+            "name": "power",
+            "statistics": [
+              {
+                "name": "estimate",
+                "value": 0.881544
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package": {
+      "name": "nlme",
+      "version": "3.1-171"
+    }
+  },
+  "anova_fm1": {
+    "method": "ANOVA",
+    "groups": [
+      {
+        "name": "Terms",
+        "groups": [
+          {
+            "name": "(Intercept)",
+            "statistics": [
+              {
+                "name": "df numerator",
+                "symbol": "df",
+                "subscript": "num.",
+                "value": 1
+              },
+              {
+                "name": "df denominator",
+                "symbol": "df",
+                "subscript": "den.",
+                "value": 80
+              },
+              {
+                "name": "statistic",
+                "symbol": "F",
+                "value": 3096.487091
+              },
+              {
+                "name": "p",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "name": "age",
+            "statistics": [
+              {
+                "name": "df numerator",
+                "symbol": "df",
+                "subscript": "num.",
+                "value": 1
+              },
+              {
+                "name": "df denominator",
+                "symbol": "df",
+                "subscript": "den.",
+                "value": 80
+              },
+              {
+                "name": "statistic",
+                "symbol": "F",
+                "value": 85.846387
+              },
+              {
+                "name": "p",
+                "value": 2.642331e-14
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package": {
+      "name": "nlme",
+      "version": "3.1-171"
+    }
+  },
+  "anova_fm1_fm2": {
+    "method": "ANOVA",
+    "groups": [
+      {
+        "name": "Models",
+        "groups": [
+          {
+            "name": "fm1",
+            "statistics": [
+              {
+                "name": "AIC",
+                "value": 454.636686
+              },
+              {
+                "name": "BIC",
+                "value": 470.61732
+              },
+              {
+                "name": "log likelihood",
+                "symbol": "l",
+                "value": -221.318343
+              },
+              {
+                "name": "df",
+                "value": 6
+              }
+            ]
+          },
+          {
+            "name": "fm2",
+            "statistics": [
+              {
+                "name": "AIC",
+                "value": 453.31458
+              },
+              {
+                "name": "BIC",
+                "value": 466.631776
+              },
+              {
+                "name": "log likelihood",
+                "symbol": "l",
+                "value": -221.65729
+              },
+              {
+                "name": "likelihood ratio",
+                "symbol": "LR",
+                "value": 0.677894
+              },
+              {
+                "name": "df",
+                "value": 5
+              },
+              {
+                "name": "p",
+                "value": 0.410313
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package": {
+      "name": "nlme",
+      "version": "3.1-171"
+    }
+  },
+  "anova_fm10_fm20": {
+    "method": "ANOVA",
+    "groups": [
+      {
+        "name": "Models",
+        "groups": [
+          {
+            "name": "fm1Orth.gls",
+            "statistics": [
+              {
+                "name": "AIC",
+                "value": 452.5468
+              },
+              {
+                "name": "BIC",
+                "value": 489.568273
+              },
+              {
+                "name": "log likelihood",
+                "symbol": "l",
+                "value": -212.2734
+              },
+              {
+                "name": "df",
+                "value": 14
+              }
+            ]
+          },
+          {
+            "name": "fm2Orth.gls",
+            "statistics": [
+              {
+                "name": "AIC",
+                "value": 449.972376
+              },
+              {
+                "name": "BIC",
+                "value": 473.771894
+              },
+              {
+                "name": "log likelihood",
+                "symbol": "l",
+                "value": -215.986188
+              },
+              {
+                "name": "likelihood ratio",
+                "symbol": "LR",
+                "value": 7.425576
+              },
+              {
+                "name": "df",
+                "value": 9
+              },
+              {
+                "name": "p",
+                "value": 0.190864
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package": {
+      "name": "nlme",
+      "version": "3.1-171"
+    }
+  },
+  "anova_fm20_fm30": {
+    "method": "ANOVA",
+    "groups": [
+      {
+        "name": "Models",
+        "groups": [
+          {
+            "name": "fm2Orth.gls",
+            "statistics": [
+              {
+                "name": "AIC",
+                "value": 449.972376
+              },
+              {
+                "name": "BIC",
+                "value": 473.771894
+              },
+              {
+                "name": "log likelihood",
+                "symbol": "l",
+                "value": -215.986188
+              },
+              {
+                "name": "df",
+                "value": 9
+              }
+            ]
+          },
+          {
+            "name": "fm3Orth.gls",
+            "statistics": [
+              {
+                "name": "AIC",
+                "value": 445.757249
+              },
+              {
+                "name": "BIC",
+                "value": 461.623595
+              },
+              {
+                "name": "log likelihood",
+                "symbol": "l",
+                "value": -216.878625
+              },
+              {
+                "name": "likelihood ratio",
+                "symbol": "LR",
+                "value": 1.784873
+              },
+              {
+                "name": "df",
+                "value": 6
+              },
+              {
+                "name": "p",
+                "value": 0.618232
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package": {
+      "name": "nlme",
+      "version": "3.1-171"
+    }
+  },
+  "anova_fm30_fm40": {
+    "method": "ANOVA",
+    "groups": [
+      {
+        "name": "Models",
+        "groups": [
+          {
+            "name": "fm3Orth.gls",
+            "statistics": [
+              {
+                "name": "AIC",
+                "value": 445.757249
+              },
+              {
+                "name": "BIC",
+                "value": 461.623595
+              },
+              {
+                "name": "log likelihood",
+                "symbol": "l",
+                "value": -216.878625
+              },
+              {
+                "name": "df",
+                "value": 6
+              }
+            ]
+          },
+          {
+            "name": "fm4Orth.gls",
+            "statistics": [
+              {
+                "name": "AIC",
+                "value": 436.188657
+              },
+              {
+                "name": "BIC",
+                "value": 454.699393
+              },
+              {
+                "name": "log likelihood",
+                "symbol": "l",
+                "value": -211.094328
+              },
+              {
+                "name": "likelihood ratio",
+                "symbol": "LR",
+                "value": 11.568592
+              },
+              {
+                "name": "df",
+                "value": 7
+              },
+              {
+                "name": "p",
+                "value": 0.000671
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package": {
+      "name": "nlme",
+      "version": "3.1-171"
+    }
+  },
+  "anova_fm30_fm40_no_test": {
+    "method": "ANOVA",
+    "groups": [
+      {
+        "name": "Models",
+        "groups": [
+          {
+            "name": "fm3Orth.lme",
+            "statistics": [
+              {
+                "name": "AIC",
+                "value": 429.52248
+              },
+              {
+                "name": "BIC",
+                "value": 453.321998
+              },
+              {
+                "name": "log likelihood",
+                "symbol": "l",
+                "value": -205.76124
+              },
+              {
+                "name": "df",
+                "value": 9
+              }
+            ]
+          },
+          {
+            "name": "fm4Orth.gls",
+            "statistics": [
+              {
+                "name": "AIC",
+                "value": 436.188657
+              },
+              {
+                "name": "BIC",
+                "value": 454.699393
+              },
+              {
+                "name": "log likelihood",
+                "symbol": "l",
+                "value": -211.094328
+              },
+              {
+                "name": "df",
+                "value": 7
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package": {
+      "name": "nlme",
+      "version": "3.1-171"
+    }
+  },
+  "anova_fm2BW": {
+    "method": "ANOVA",
+    "groups": [
+      {
+        "name": "Terms",
+        "groups": [
+          {
+            "name": "Linear combination(s)",
+            "statistics": [
+              {
+                "name": "df numerator",
+                "symbol": "df",
+                "subscript": "num.",
+                "value": 1
+              },
+              {
+                "name": "df denominator",
+                "symbol": "df",
+                "subscript": "den.",
+                "value": 157
+              },
+              {
+                "name": "statistic",
+                "symbol": "F",
+                "value": 2.862585
+              },
+              {
+                "name": "p",
+                "value": 0.092646
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package": {
+      "name": "nlme",
+      "version": "3.1-171"
+    }
+  },
+  "anova_fm1_fm3_fm2": {
+    "method": "ANOVA",
+    "groups": [
+      {
+        "name": "Models",
+        "groups": [
+          {
+            "name": "fm1Theo.nlme",
+            "statistics": [
+              {
+                "name": "AIC",
+                "value": 366.64171
+              },
+              {
+                "name": "BIC",
+                "value": 395.469729
+              },
+              {
+                "name": "log likelihood",
+                "symbol": "l",
+                "value": -173.320855
+              },
+              {
+                "name": "df",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "name": "fm3Theo.nlme",
+            "statistics": [
+              {
+                "name": "AIC",
+                "value": 366.042878
+              },
+              {
+                "name": "BIC",
+                "value": 383.33969
+              },
+              {
+                "name": "log likelihood",
+                "symbol": "l",
+                "value": -177.021439
+              },
+              {
+                "name": "likelihood ratio",
+                "symbol": "LR",
+                "value": 7.401168
+              },
+              {
+                "name": "df",
+                "value": 6
+              },
+              {
+                "name": "p",
+                "value": 0.116147
+              }
+            ]
+          },
+          {
+            "name": "fm2Theo.nlme",
+            "statistics": [
+              {
+                "name": "AIC",
+                "value": 368.047001
+              },
+              {
+                "name": "BIC",
+                "value": 388.226614
+              },
+              {
+                "name": "log likelihood",
+                "symbol": "l",
+                "value": -177.0235
+              },
+              {
+                "name": "likelihood ratio",
+                "symbol": "LR",
+                "value": 0.004123
+              },
+              {
+                "name": "df",
+                "value": 7
+              },
+              {
+                "name": "p",
+                "value": 0.948805
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "package": {
+      "name": "nlme",
+      "version": "3.1-171"
+    }
+  }
+}

@@ -1,507 +1,57 @@
 #' @describeIn tidy_stats tidy_stats method for class 'lme'
 #' @export
 tidy_stats.lme <- function(x, args = NULL) {
-  analysis <- list(
-    method = "Linear mixed-effects model"
-  )
-
-  summary <- summary(x)
-
-  # Model
-  group <- list(name = "Model")
-  group$statistics <- list() |>
-    add_statistic("N", x$dims$N) |>
-    add_statistic("AIC", summary$AIC) |>
-    add_statistic("BIC", summary$BIC) |>
-    add_statistic("log likelihood", summary$logLik, "l") |>
-    add_statistic("sigma", summary$sigma, "s", "res.")
-
-  analysis$groups <- append(analysis$groups, list(group))
-
-  # Random effects
-  group_RE <- list(name = "Random effects")
-  group_variances <- list(name = "Variances")
-  group_RE_pairs <- list(name = "Correlations")
-
-  RE <- x$modelStruct$reStruct
-
-  for (i in 1:x$dims$Q) {
-    groups <- list(name = names(RE)[i])
-
-    varcor <- nlme::VarCorr(RE[[i]], sigma = x$sigma)
-    corr <- attr(varcor, "corr")
-
-    for (j in seq_len(nrow(varcor))) {
-      group <- list(name = rownames(varcor)[j])
-
-      group$statistics <- list() |>
-        add_statistic("var", varcor[j, "Variance"]) |>
-        add_statistic("SD", varcor[j, "StdDev"])
-
-      groups$groups <- append(groups$groups, list(group))
-    }
-
-    group_variances$groups <- append(group_variances$groups, list(groups))
-
-    if (!is.null(corr)) {
-      pairs <- combn(rownames(varcor), 2)
-      for (j in seq_len(ncol(pairs))) {
-
-      }
-    }
-  }
-
-  group <- list(name = "Residuals")
-  group$statistics <- list() |>
-    add_statistic("variance", x$sigma^2) |>
-    add_statistic("SD", x$sigma)
-
-  group_variances$groups <- append(group_variances$groups, list(group))
-  group_RE$groups <- append(group_RE$groups, list(group_variances))
-
-  # Random effects - Pairs
-  corr
-
-  t(combn(rownames(corr), 2))
-
-  m <- matrix(c("A", "B", "C"))
-
-  for (i in 1:x$dims$Q) {
-    groups <- list(name = names(RE)[i])
-
-    varcor <- nlme::VarCorr(RE[[i]], sigma = x$sigma)
-
-    for (j in seq_len(nrow(varcor))) {
-      group <- list(name = rownames(varcor)[j])
-
-      group$statistics <- list() |>
-        add_statistic("var", varcor[j, "Variance"]) |>
-        add_statistic("SD", varcor[j, "StdDev"])
-
-      groups$groups <- append(groups$groups, list(group))
-    }
-
-    group_variances$groups <- append(group_variances$groups, list(groups))
-  }
-
-
-
-  # Extract correlations, if there are any
-  if (nrow(corrs) > 0) {
-    # Loop over the groups
-    for (group_name in unique(corrs[["group"]])) {
-      # Create a list for the group
-      group_RE_pairs <- list(name = group_name)
-
-      # Subset the corrs data from to only the current group
-      group_corrs <- corrs[corrs$group == group_name, ]
-
-      # Tidy the data frame so that each row is a correlation pair
-      names(group_corrs)[names(group_corrs) == "name"] <- "name2"
-      col_names <- setdiff(names(group_corrs), c("group", "name2"))
-      pairs_list <- lapply(col_names, function(cn) {
-        data.frame(
-          group = group_corrs$group, name2 = group_corrs$name2,
-          name1 = cn, value = group_corrs[[cn]], stringsAsFactors = FALSE
-        )
-      })
-      pairs <- do.call(rbind, pairs_list)
-
-      # Loop over the pairs
-      for (i in 1:nrow(pairs)) {
-        names <- list(
-          list(name = pairs$name1[i]),
-          list(name = pairs$name2[i])
-        )
-        group_RE_pair <- list(names = names)
-
-        statistics <- list()
-        statistics <- add_statistic(
-          statistics, "correlation", pairs$value[i],
-          "r"
-        )
-
-        group_RE_pair$statistics <- statistics
-      }
-
-      group_RE_pairs$groups <- append(
-        group_RE_pairs$groups,
-        list(group_RE_pair)
-      )
-    }
-  }
-
-  # Add RE groups to the statistics element on the analysis
-  analysis$groups <- append(analysis$groups, list(group_RE))
-
-  # Fixed effects
-  # Create a groups lists for the random effects, terms, and pairs
-  group_FE <- list(name = "Fixed effects")
-  group_FE_coefficients <- list(name = "Coefficients")
-  group_FE_pairs <- list(name = "Correlations")
-
-  # Get coefficient statistics
-  coefs <- stats::coef(summary)
-
-  # Loop over the coefficients
-  for (i in 1:nrow(coefs)) {
-    # Create a list for the coefficient and set the name
-    group_FE_coefficient <- list(name = rownames(coefs)[i])
-
-    # Create a new statistics list and add the fixed effect's statistics
-    statistics <- list()
-
-    statistics <- add_statistic(
-      statistics, "estimate", coefs[i, "Value"],
-      "b"
-    )
-    statistics <- add_statistic(statistics, "SE", coefs[i, "Std.Error"])
-    statistics <- add_statistic(statistics, "df", coefs[i, "DF"])
-    statistics <- add_statistic(
-      statistics, "statistic", coefs[i, "t-value"],
-      "t"
-    )
-    statistics <- add_statistic(statistics, "p", coefs[i, "p-value"])
-
-    # Add statistics to the coefficient list
-    group_FE_coefficient$statistics <- statistics
-
-    # Add coefficient to the groups of coefficients
-    group_FE_coefficients$groups <- append(
-      group_FE_coefficients$groups,
-      list(group_FE_coefficient)
-    )
-  }
-
-  # Add group of coefficients to the fixed effect group
-  group_FE$groups <- append(group_FE$groups, list(group_FE_coefficients))
-
-  # Extract fixed correlations
-  fixed_cors <- summary$corFixed
-
-  # Check if there are any correlations
-  if (length(fixed_cors) > 1) {
-    # Tidy the matrix
-    fixed_cors <- tidy_matrix(fixed_cors)
-
-    # Loop over the pairs
-    for (i in 1:nrow(fixed_cors)) {
-      names <- list(
-        list(name = fixed_cors$name1[i]),
-        list(name = fixed_cors$name2[i])
-      )
-      group_FE_pair <- list(names = names)
-
-      statistics <- list()
-      statistics <- add_statistic(
-        statistics, "correlation",
-        fixed_cors$value[i], "r"
-      )
-
-      group_FE_pair$statistics <- statistics
-
-      group_FE_pairs$groups <- append(
-        group_FE_pairs$groups,
-        list(group_FE_pair)
-      )
-    }
-
-    # Add FE pairs to the statistics of the FE group
-    group_FE$groups <- append(group_FE$groups, list(group_FE_pairs))
-  }
-
-  # Add FE groups to the statistics element on the analysis
-  analysis$groups <- append(analysis$groups, list(group_FE))
-
-  # Add package information
-  analysis <- add_package_info(analysis, "nlme")
-
-  return(analysis)
+  return(tidy_nlme_mixed_model(x, method = "Linear mixed-effects model"))
 }
 
 #' @describeIn tidy_stats tidy_stats method for class 'nlme'
 #' @export
 tidy_stats.nlme <- function(x, args = NULL) {
-  # Create a list to store the analysis in and set the method
+  return(tidy_nlme_mixed_model(x, method = "Nonlinear mixed-effects model"))
+}
+
+#' @describeIn tidy_stats tidy_stats method for class 'gls'
+#' @export
+tidy_stats.gls <- function(x, args = NULL) {
+  # gnls() models inherit from gls
+  if (inherits(x, "gnls")) {
+    method <- "Nonlinear model using generalized least squares"
+  } else {
+    method <- "Linear model using generalized least squares"
+  }
+
   analysis <- list(
-    method = "Nonlinear mixed-effects model"
+    name = nlme_formula(x),
+    method = method,
+    estimator = x$method
   )
 
-  # Get summary statistics
   summary <- summary(x)
 
-  # Model fit
-  # Create a group and statistics list for the model fit statistics
-  group_model <- list(name = "Model")
-  statistics <- list()
+  # Model
+  group <- nlme_model_group(x, summary)
+  group$statistics <- add_statistic(
+    group$statistics, "residual df", x$dims$N - x$dims$p, "df", "res."
+  )
+  analysis$groups <- append(analysis$groups, list(group))
 
-  statistics <- add_statistic(statistics, "N", x$dims$N)
-  statistics <- add_statistic(statistics, "AIC", summary$AIC)
-  statistics <- add_statistic(statistics, "BIC", summary$BIC)
-  statistics <- add_statistic(statistics, "log likelihood", summary$logLik, "l")
-  statistics <- add_statistic(statistics, "sigma", summary$sigma, "s", "res.")
+  # Coefficients
+  analysis$groups <- append(
+    analysis$groups,
+    list(nlme_coefficients_group(stats::coef(summary)))
+  )
 
-  # Add statistics to the model's statistics
-  group_model$statistics <- statistics
-
-  # Add the group to a groups element on the analysis
-  analysis$groups <- append(analysis$groups, list(group_model))
-
-  # Random effects
-  # Create a groups lists for the random effects, terms, and pairs
-  group_RE <- list(name = "Random effects")
-  group_RE_groups <- list(name = "Groups")
-  group_RE_pairs <- list(name = "Correlations")
-
-  # Get variance-covariance matrix
-  varcor <- nlme::VarCorr(x)
-
-  # Convert the matrix to a data frame with the variances and one with the
-  # correlations
-  coefs <- data.frame()
-  corrs <- data.frame()
-  group_row <- 0
-  for (i in 1:nrow(varcor)) {
-    rowname <- rownames(varcor)[i]
-
-    if (x$dims$Q == 1) {
-      group <- attr(varcor, "title")
-    } else if (detect_string(rowname, " =")) {
-      group <- paste(rowname, varcor[i, "Variance"])
-      group_row <- i
-    }
-
-    if (rowname == "Residual") {
-      coefs <- rbind(coefs, data.frame(
-        group = "Residual", coef = NA,
-        var = varcor[i, "Variance"], sd = varcor[i, "StdDev"]
-      ))
-    } else {
-      coefs <- rbind(coefs, data.frame(
-        group = group, coef = rowname,
-        var = varcor[i, "Variance"], sd = varcor[i, "StdDev"]
-      ))
-
-      if ("Corr" %in% colnames(varcor)) {
-        if (varcor[i, "Corr"] != "") {
-          value <- suppressWarnings(as.numeric(varcor[i, "Corr"]))
-          if (is.na(value)) {
-            rownames(varcor)[]
-
-            colnames <- rownames(varcor)[(group_row + 1):(group_row +
-              length(colnames(varcor)) - 2)]
-          } else {
-            c(rownames(varcor)[i], varcor[i, 3:length(colnames(varcor))])
-
-            corrs <- suppressMessages(rbind(
-              corrs,
-              c(
-                group, rownames(varcor)[i],
-                varcor[i, 3:length(colnames(varcor))]
-              )
-            ))
-          }
-        }
-      }
-    }
-  }
-  colnames(corrs) <- c("group", "name", colnames)
-
-  # Loop over the coefficient groups
-  for (group_name in unique(coefs[["group"]])) {
-    # Create a list for the group
-    group_RE_group <- list(name = group_name)
-
-    # Set N for the group, if this isn't the Residuals group
-    if (group_name != "Residual") {
-      # Set N for the group
-      statistics <- list()
-
-      statistics <- add_statistic(
-        statistics, "N",
-        x$dims$ngrps[detect_string(group_name, names(x$dims$ngrps))][[1]]
-      )
-
-      group_RE_group$statistics <- statistics
-
-      # Subset the coefs data from to only the current group
-      group_coefs <- coefs[coefs$group == group_name, ]
-
-      for (i in 1:nrow(group_coefs)) {
-        group_RE_group_coefficient <- list(name = group_coefs$coef[i])
-
-        # Extract statistics
-        statistics <- list()
-
-        statistics <- add_statistic(
-          statistics, "standard deviation",
-          group_coefs$sd[i], "SD"
-        )
-        statistics <- add_statistic(
-          statistics, "variance", group_coefs$var[i],
-          "var"
-        )
-
-        # Add statistics to the RE group
-        group_RE_group_coefficient$statistics <- statistics
-
-        # Add RE group coefficients to the RE group
-        group_RE_group$groups <- append(
-          group_RE_group$groups,
-          list(group_RE_group_coefficient)
-        )
-      }
-    } else {
-      # Create a statistics list for the Residual statistics
-      statistics <- list()
-
-      statistics <- add_statistic(
-        statistics, "standard deviation",
-        as.numeric(varcor[i, "StdDev"]), "SD"
-      )
-      statistics <- add_statistic(
-        statistics, "variance",
-        as.numeric(varcor[i, "Variance"]), "var"
-      )
-
-      group_RE_group$statistics <- statistics
-    }
-
-    # Add RE group to the RE groups list
-    group_RE_groups$groups <- append(
-      group_RE_groups$groups,
-      list(group_RE_group)
+  # Correlations
+  if (length(summary$corBeta) > 1) {
+    analysis$groups <- append(
+      analysis$groups,
+      list(nlme_correlations_group(tidy_matrix(summary$corBeta)))
     )
   }
 
-  # Extract correlations, if there are any
-  if (nrow(corrs) > 0) {
-    # Loop over the groups
-    for (group_name in unique(corrs[["group"]])) {
-      # Create a list for the group
-      group_RE_pairs <- list(name = group_name)
+  # Correlation structure and variance function
+  analysis$groups <- append(analysis$groups, nlme_structure_groups(x))
 
-      # Subset the corrs data from to only the current group
-      group_corrs <- corrs[corrs$group == group_name, ]
-
-      # Tidy the data frame so that each row is a correlation pair
-      names(group_corrs)[names(group_corrs) == "name"] <- "name2"
-      col_names <- setdiff(names(group_corrs), c("group", "name2"))
-      pairs_list <- lapply(col_names, function(cn) {
-        data.frame(
-          group = group_corrs$group, name2 = group_corrs$name2,
-          name1 = cn, value = group_corrs[[cn]], stringsAsFactors = FALSE
-        )
-      })
-      pairs <- do.call(rbind, pairs_list)
-
-      # Loop over the pairs
-      for (i in 1:nrow(pairs)) {
-        names <- list(
-          list(name = pairs$name1[i]),
-          list(name = pairs$name2[i])
-        )
-        group_RE_pair <- list(names = names)
-
-        statistics <- list()
-        statistics <- add_statistic(
-          statistics, "correlation", pairs$value[i],
-          "r"
-        )
-
-        group_RE_pair$statistics <- statistics
-      }
-
-      group_RE_pairs$groups <- append(
-        group_RE_pairs$groups,
-        list(group_RE_pair)
-      )
-    }
-  }
-
-  # Add RE groups to the statistics element on the analysis
-  analysis$groups <- append(analysis$groups, list(group_RE))
-
-  # Fixed effects
-  # Create a groups lists for the random effects, terms, and pairs
-  group_FE <- list(name = "Fixed effects")
-  group_FE_coefficients <- list(name = "Coefficients")
-  group_FE_pairs <- list(name = "Correlations")
-
-  # Get coefficient statistics
-  coefs <- stats::coef(summary)
-
-  # Loop over the coefficients
-  for (i in 1:nrow(coefs)) {
-    # Create a list for the coefficient and set the name
-    group_FE_coefficient <- list(name = rownames(coefs)[i])
-
-    # Create a new statistics list and add the fixed effect's statistics
-    statistics <- list()
-
-    statistics <- add_statistic(
-      statistics, "estimate", coefs[i, "Value"],
-      "b"
-    )
-    statistics <- add_statistic(statistics, "SE", coefs[i, "Std.Error"])
-    statistics <- add_statistic(statistics, "df", coefs[i, "DF"])
-    statistics <- add_statistic(
-      statistics, "statistic", coefs[i, "t-value"],
-      "t"
-    )
-    statistics <- add_statistic(statistics, "p", coefs[i, "p-value"])
-
-    # Add statistics to the coefficient list
-    group_FE_coefficient$statistics <- statistics
-
-    # Add coefficient to the groups of coefficients
-    group_FE_coefficients$groups <- append(
-      group_FE_coefficients$groups,
-      list(group_FE_coefficient)
-    )
-  }
-
-  # Add group of coefficients to the fixed effect group
-  group_FE$groups <- append(group_FE$groups, list(group_FE_coefficients))
-
-  # Extract fixed correlations
-  fixed_cors <- summary$corFixed
-
-  # Check if there are any correlations
-  if (length(fixed_cors) > 1) {
-    # Tidy the matrix
-    fixed_cors <- tidy_matrix(fixed_cors)
-
-    # Loop over the pairs
-    for (i in 1:nrow(fixed_cors)) {
-      names <- list(
-        list(name = fixed_cors$name1[i]),
-        list(name = fixed_cors$name2[i])
-      )
-      group_FE_pair <- list(names = names)
-
-      statistics <- list()
-      statistics <- add_statistic(
-        statistics, "correlation",
-        fixed_cors$value[i], "r"
-      )
-
-      group_FE_pair$statistics <- statistics
-
-      group_FE_pairs$groups <- append(
-        group_FE_pairs$groups,
-        list(group_FE_pair)
-      )
-    }
-
-    # Add FE pairs to the statistics of the FE group
-    group_FE$groups <- append(group_FE$groups, list(group_FE_pairs))
-  }
-
-  # Add FE groups to the statistics element on the analysis
-  analysis$groups <- append(analysis$groups, list(group_FE))
-
-  # Add package information
   analysis <- add_package_info(analysis, "nlme")
 
   return(analysis)
@@ -510,159 +60,284 @@ tidy_stats.nlme <- function(x, args = NULL) {
 #' @describeIn tidy_stats tidy_stats method for class 'anova.lme'
 #' @export
 tidy_stats.anova.lme <- function(x, args = NULL) {
-  # Create the analysis list
-  analysis <- list()
+  analysis <- list(method = "ANOVA")
 
-  # Set method
-  analysis$method <- "ANOVA"
+  # The table contains either a comparison of models or tests of terms
+  model_comparison <- "Model" %in% colnames(x)
+  groups <- list(name = ifelse(model_comparison, "Models", "Terms"))
 
-  # Create a groups list to add model or term statistics to
-  groups <- list(name = ifelse("Model" %in% colnames(x), "Models", "Terms"))
+  names <- rownames(x)
+  df_denominator <- x$denDF
 
-  # Loop over the models or terms
-  for (i in 1:length(rownames(x))) {
-    # Create a group list and set the name
-    group <- list(name = rownames(x)[i])
+  # Some information is only available in the text printed above the table
+  label <- attr(x, "label")
 
-    # Create a statistics list and add statistics
-    statistics <- list()
+  if (!is.null(label)) {
+    # The denominator degrees of freedom of gls() models
+    if (is.null(df_denominator) && detect_string(label, "Denom\\. DF:")) {
+      df_denominator <- rep(
+        as.numeric(extract_string(label, "(?<=Denom\\. DF: )[0-9.]+")),
+        nrow(x)
+      )
+    }
 
-    statistics <- add_statistic(statistics, "AIC", x$AIC[i])
-    statistics <- add_statistic(statistics, "BIC", x$BIC[i])
-    statistics <- add_statistic(statistics, "log likelihood", x$logLik[i], "l")
-    statistics <- add_statistic(
-      statistics, "likelihood ratio", x$L.Ratio[i],
-      "LR"
-    )
-    statistics <- add_statistic(statistics, "df", x$df[i])
-    statistics <- add_statistic(
-      statistics, "df numerator", x$NumDF[i], "df",
-      "num."
-    )
-    statistics <- add_statistic(
-      statistics, "df denominator", x$DenDF[i], "df",
-      "den."
-    )
-    statistics <- add_statistic(statistics, "statistic", x$`F-value`[i], "F")
-    statistics <- add_statistic(statistics, "p", x$p - value[i])
+    # The name of the test when using the Terms or L argument
+    if (detect_string(label, "F-test for: ")) {
+      names <- trimws(extract_string(label, "(?<=F-test for: ).*"))
+    } else if (detect_string(label, "linear combination")) {
+      names <- "Linear combination(s)"
+    }
+  }
 
-    # Add the statistics to the group
-    group$statistics <- statistics
+  for (i in seq_len(nrow(x))) {
+    group <- list(name = names[i])
 
-    # Add the group to the groups list
+    group$statistics <- list() |>
+      add_statistic("AIC", x$AIC[i]) |>
+      add_statistic("BIC", x$BIC[i]) |>
+      add_statistic("log likelihood", x$logLik[i], "l") |>
+      add_statistic("likelihood ratio", x$L.Ratio[i], "LR") |>
+      add_statistic("df", x$df[i]) |>
+      add_statistic("df numerator", x$numDF[i], "df", "num.") |>
+      add_statistic("df denominator", df_denominator[i], "df", "den.") |>
+      add_statistic("statistic", x$`F-value`[i], "F") |>
+      add_statistic("p", x$`p-value`[i])
+
     groups$groups <- append(groups$groups, list(group))
   }
 
-  # Add the groups to the analysis list
   analysis$groups <- append(analysis$groups, list(groups))
 
-  # Add package information
   analysis <- add_package_info(analysis, "nlme")
 
   return(analysis)
 }
 
-#' @describeIn tidy_stats tidy_stats method for class 'gls'
-#' @export
-tidy_stats.gls <- function(x, args = NULL) {
-  # Create the analysis list and set the method
-  analysis <- list(method = "Linear model using generalized least squares")
+# Helpers -----------------------------------------------------------------
 
-  # Get summary statistics
+# lme() and nlme() models have the same components
+tidy_nlme_mixed_model <- function(x, method) {
+  analysis <- list(
+    name = nlme_formula(x),
+    method = method,
+    estimator = x$method
+  )
+
   summary <- summary(x)
 
-  # Model fit
-  # Create a group and statistics list for the model fit statistics
-  group_model <- list(name = "Model")
-  statistics <- list()
+  # Model
+  analysis$groups <- append(
+    analysis$groups,
+    list(nlme_model_group(x, summary))
+  )
 
-  statistics <- add_statistic(statistics, "N", x$dims$N)
-  statistics <- add_statistic(statistics, "AIC", summary$AIC)
-  statistics <- add_statistic(statistics, "BIC", summary$BIC)
-  statistics <- add_statistic(statistics, "log likelihood", summary$logLik, "l")
-  statistics <- add_statistic(statistics, "sigma", summary$sigma, "s", "res.")
+  # Random effects
+  analysis$groups <- append(
+    analysis$groups,
+    list(nlme_random_effects_group(x))
+  )
 
-  # Add statistics to the model's statistics
-  group_model$statistics <- statistics
+  # Correlation structure and variance function
+  analysis$groups <- append(analysis$groups, nlme_structure_groups(x))
 
-  # Add the group to a groups element on the analysis
-  analysis$groups <- append(analysis$groups, list(group_model))
+  # Fixed effects
+  group <- list(name = "Fixed effects")
+  group$groups <- list(nlme_coefficients_group(stats::coef(summary)))
 
-  # Create lists for the coefficients and correlations
-  group_coefficients <- list(name = "Coefficients")
-  group_correlations <- list(name = "Correlations")
-
-  # Get coefficient statistics
-  coefs <- stats::coef(summary)
-
-  # Loop over the coefficients
-  for (i in 1:nrow(coefs)) {
-    # Create a list for the coefficient and set the name
-    group_coefficient <- list(name = rownames(coefs)[i])
-
-    # Create a new statistics list and add the fixed effect's statistics
-    statistics <- list()
-
-    statistics <- add_statistic(
-      statistics, "estimate", coefs[i, "Value"],
-      "b"
-    )
-    statistics <- add_statistic(statistics, "SE", coefs[i, "Std.Error"])
-    statistics <- add_statistic(
-      statistics, "statistic", coefs[i, "t-value"],
-      "t"
-    )
-    statistics <- add_statistic(statistics, "p", coefs[i, "p-value"])
-
-    # Add statistics to the coefficient list
-    group_coefficient$statistics <- statistics
-
-    # Add coefficient to the groups of coefficients
-    group_coefficients$groups <- append(
-      group_coefficients$groups,
-      list(group_coefficient)
+  if (length(summary$corFixed) > 1) {
+    group$groups <- append(
+      group$groups,
+      list(nlme_correlations_group(tidy_matrix(summary$corFixed)))
     )
   }
 
-  # Add group of coefficients to the analysis group
-  analysis$groups <- append(analysis$groups, list(group_coefficients))
+  analysis$groups <- append(analysis$groups, list(group))
 
-  # Extract correlations
-  cors <- summary$corBeta
-
-  # Check if there are any correlations
-  if (length(cors) > 1) {
-    # Tidy the matrix
-    cors <- tidy_matrix(cors)
-
-    # Loop over the pairs
-    for (i in 1:nrow(fixed_cors)) {
-      names <- list(
-        list(name = cors$name1[i]),
-        list(name = cors$name2[i])
-      )
-      group_correlation <- list(names = names)
-
-      statistics <- list()
-      statistics <- add_statistic(
-        statistics, "correlation",
-        cors$value[i], "r"
-      )
-
-      group_correlation$statistics <- statistics
-
-      group_correlations$groups <- append(
-        group_correlations$groups,
-        list(group_correlation)
-      )
-    }
-  }
-
-  # Add group of correlations to the analysis groups
-  analysis$groups <- append(analysis$groups, list(group_correlations))
-
-  # Add package information
   analysis <- add_package_info(analysis, "nlme")
 
   return(analysis)
+}
+
+nlme_formula <- function(x) {
+  return(paste(trimws(deparse(stats::formula(x))), collapse = " "))
+}
+
+nlme_model_group <- function(x, summary) {
+  group <- list(name = "Model")
+
+  group$statistics <- list() |>
+    add_statistic("N", x$dims$N) |>
+    add_statistic("AIC", summary$AIC) |>
+    add_statistic("BIC", summary$BIC) |>
+    add_statistic("log likelihood", as.numeric(summary$logLik), "l") |>
+    add_statistic("sigma", summary$sigma, "s", "res.")
+
+  return(group)
+}
+
+nlme_random_effects_group <- function(x) {
+  group_RE <- list(name = "Random effects")
+
+  # The grouping factors are stored from the innermost to the outermost factor,
+  # while nlme prints them the other way around
+  RE <- x$modelStruct$reStruct
+  Q <- length(RE)
+
+  for (i in rev(seq_len(Q))) {
+    # Name nested factors like summary() does (e.g., "Side %in% Dog")
+    group <- list(name = paste(names(RE)[i:Q], collapse = " %in% "))
+    group$statistics <- add_statistic(list(), "N", x$dims$ngrps[[i]])
+
+    # The matrix is relative to the residual variance. Don't use the output of
+    # VarCorr() on the model because its values are rounded.
+    covariances <- as.matrix(RE[[i]])
+    variances <- diag(covariances) * x$sigma^2
+    group_variances <- list(name = "Variances")
+
+    for (j in seq_along(variances)) {
+      group_variance <- list(name = rownames(covariances)[j])
+      group_variance$statistics <- list() |>
+        add_statistic("standard deviation", sqrt(variances[[j]]), "SD") |>
+        add_statistic("variance", variances[[j]], "var")
+
+      group_variances$groups <- append(
+        group_variances$groups, list(group_variance)
+      )
+    }
+
+    group$groups <- list(group_variances)
+
+    correlations <- nlme_random_correlations(RE[[i]])
+
+    if (!is.null(correlations)) {
+      group$groups <- append(
+        group$groups, list(nlme_correlations_group(correlations))
+      )
+    }
+
+    group_RE$groups <- append(group_RE$groups, list(group))
+  }
+
+  group <- list(name = "Residual")
+  group$statistics <- list() |>
+    add_statistic("standard deviation", x$sigma, "SD") |>
+    add_statistic("variance", x$sigma^2, "var")
+
+  group_RE$groups <- append(group_RE$groups, list(group))
+
+  return(group_RE)
+}
+
+# Returns a data frame with the estimated correlations between random effects,
+# or NULL if there are none. Correlations that are zero by design are left out.
+nlme_random_correlations <- function(x) {
+  if (inherits(x, "pdBlocked")) {
+    return(do.call(rbind, lapply(x, nlme_random_correlations)))
+  }
+
+  # Don't use corMatrix() because it doesn't always return names
+  covariances <- as.matrix(x)
+
+  if (inherits(x, c("pdDiag", "pdIdent")) || nrow(covariances) < 2) {
+    return(NULL)
+  }
+
+  return(tidy_matrix(stats::cov2cor(covariances)))
+}
+
+nlme_coefficients_group <- function(coefs) {
+  groups <- list(name = "Coefficients")
+
+  for (i in seq_len(nrow(coefs))) {
+    group <- list(name = rownames(coefs)[i])
+
+    group$statistics <- list() |>
+      add_statistic("estimate", coefs[i, "Value"], "b") |>
+      add_statistic("SE", coefs[i, "Std.Error"])
+
+    # gls() models don't have degrees of freedom per coefficient
+    if ("DF" %in% colnames(coefs)) {
+      group$statistics <- add_statistic(
+        group$statistics, "df", coefs[i, "DF"]
+      )
+    }
+
+    group$statistics <- group$statistics |>
+      add_statistic("statistic", coefs[i, "t-value"], "t") |>
+      add_statistic("p", coefs[i, "p-value"])
+
+    groups$groups <- append(groups$groups, list(group))
+  }
+
+  return(groups)
+}
+
+nlme_correlations_group <- function(pairs) {
+  groups <- list(name = "Correlations")
+
+  for (i in seq_len(nrow(pairs))) {
+    group <- list(
+      names = list(list(name = pairs$name1[i]), list(name = pairs$name2[i]))
+    )
+    group$statistics <- add_statistic(
+      list(), "correlation", pairs$value[i], "r"
+    )
+
+    groups$groups <- append(groups$groups, list(group))
+  }
+
+  return(groups)
+}
+
+# Returns a list with a group for the correlation structure (e.g., corAR1())
+# and one for the variance function (e.g., varIdent()), if the model has them
+nlme_structure_groups <- function(x) {
+  groups <- list()
+
+  cor_struct <- x$modelStruct$corStruct
+  var_struct <- x$modelStruct$varStruct
+
+  if (!is.null(cor_struct)) {
+    coefs <- stats::coef(cor_struct, unconstrained = FALSE)
+
+    # The correlations of corSymm() don't have names. Use the same names as
+    # intervals(), i.e., cor(1,2), cor(1,3), and so on.
+    if (is.null(names(coefs)) && length(coefs) > 0) {
+      n <- (1 + sqrt(1 + 8 * length(coefs))) / 2
+      pairs <- which(lower.tri(diag(n)), arr.ind = TRUE)
+      names(coefs) <- paste0("cor(", pairs[, "col"], ",", pairs[, "row"], ")")
+    }
+
+    groups <- append(
+      groups, nlme_structure_group("Correlation structure", coefs)
+    )
+  }
+
+  if (!is.null(var_struct)) {
+    # Include the parameters that are fixed (e.g., the reference group), because
+    # nlme prints them as well
+    coefs <- stats::coef(var_struct, unconstrained = FALSE, allCoef = TRUE)
+
+    groups <- append(groups, nlme_structure_group("Variance function", coefs))
+  }
+
+  return(groups)
+}
+
+nlme_structure_group <- function(name, coefs) {
+  # Some structures don't have parameters (e.g., varFixed())
+  if (length(coefs) == 0) {
+    return(list())
+  }
+
+  groups <- list(name = name)
+
+  for (i in seq_along(coefs)) {
+    group <- list(name = names(coefs)[i])
+    group$statistics <- add_statistic(list(), "estimate", coefs[[i]])
+
+    groups$groups <- append(groups$groups, list(group))
+  }
+
+  return(list(groups))
 }

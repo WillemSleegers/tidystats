@@ -94,12 +94,12 @@ describe_data <- function(data, ..., by = NULL, na.rm = TRUE, short = FALSE) {
     missing_n <- sum(is.na(vals))
     N <- n_total - missing_n
     M <- mean(vals, na.rm = na.rm)
-    SD <- sd(vals, na.rm = na.rm)
+    SD <- stats::sd(vals, na.rm = na.rm)
     SE <- SD / sqrt(N)
     minv <- min(vals, na.rm = na.rm)
     maxv <- max(vals, na.rm = na.rm)
     rangev <- diff(range(vals, na.rm = na.rm))
-    medianv <- median(vals, na.rm = na.rm)
+    medianv <- stats::median(vals, na.rm = na.rm)
 
     vals_for_mode <- if (na.rm) vals[!is.na(vals)] else vals
     modev <- unique(vals_for_mode)[which.max(tabulate(match(

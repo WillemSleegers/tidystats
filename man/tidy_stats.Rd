@@ -31,8 +31,8 @@
 \alias{tidy_stats.lmerModLmerTest}
 \alias{tidy_stats.lme}
 \alias{tidy_stats.nlme}
-\alias{tidy_stats.anova.lme}
 \alias{tidy_stats.gls}
+\alias{tidy_stats.anova.lme}
 \alias{tidy_stats.psych}
 \alias{tidy_stats.tidystats}
 \alias{tidy_stats.tidystats_descriptives}
@@ -89,9 +89,9 @@ tidy_stats(x, args = NULL)
 
 \method{tidy_stats}{nlme}(x, args = NULL)
 
-\method{tidy_stats}{anova.lme}(x, args = NULL)
-
 \method{tidy_stats}{gls}(x, args = NULL)
+
+\method{tidy_stats}{anova.lme}(x, args = NULL)
 
 \method{tidy_stats}{psych}(x, args = NULL)
 
@@ -161,9 +161,9 @@ specific analysis will be organized.
 
 \item \code{tidy_stats(nlme)}: tidy_stats method for class 'nlme'
 
-\item \code{tidy_stats(anova.lme)}: tidy_stats method for class 'anova.lme'
-
 \item \code{tidy_stats(gls)}: tidy_stats method for class 'gls'
+
+\item \code{tidy_stats(anova.lme)}: tidy_stats method for class 'anova.lme'
 
 \item \code{tidy_stats(psych)}: tidy_stats method for class 'psych'
 
