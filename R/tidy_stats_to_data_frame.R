@@ -65,16 +65,12 @@ tidy_stats_to_data_frame <- function(x) {
 analysis_to_data_frame <- function(x, y) {
   df <- data.frame(identifier = y)
 
-  if ("statistics" %in% names(x)) {
-    df <- cbind(df, stack_rows(x$statistics))
-  }
+  # Recursively convert each group to a data frame, with a level integer to keep
+  # track of each group name. An analysis can have both statistics and groups.
+  rows <- c(x$statistics, lapply(x$groups, groups_to_data_frame, level = 0))
 
-  # Check if there are groups, if so, recursively loop through them and convert
-  # each group to a data frame, with a level integer to keep track of each
-  # group name
-  if ("groups" %in% names(x)) {
-    level <- 0
-    df <- cbind(df, stack_rows(lapply(x$groups, groups_to_data_frame, level)))
+  if (length(rows) > 0) {
+    df <- cbind(df, stack_rows(rows))
   }
 
   if (!is.null(x$name)) {
@@ -91,13 +87,10 @@ analysis_to_data_frame <- function(x, y) {
 groups_to_data_frame <- function(x, level) {
   level <- level + 1
 
-  if ("statistics" %in% names(x)) {
-    df <- stack_rows(x$statistics)
-  }
-
-  if ("groups" %in% names(x)) {
-    df <- stack_rows(lapply(x$groups, groups_to_data_frame, level))
-  }
+  # A group can have both statistics and groups
+  df <- stack_rows(
+    c(x$statistics, lapply(x$groups, groups_to_data_frame, level))
+  )
 
   # Check if there's one or more names, if so, add them to the data frame and
   # append the level to the name

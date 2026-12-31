@@ -17,6 +17,7 @@
 * Fixed missing defined parameters (`:=`) for lavaan models with multiple groups or levels.
 * Fixed `tidy_stats()` for `lme()`, `nlme()`, `gls()`, and `anova()` from the nlme package, which returned an error.
 * Fixed missing random effects for lme4 and lmerTest models. Only the variance of the first random effect per grouping factor was returned and, for lme4 models, only the first grouping factor. The names of the correlation pairs were also wrong for models with more than two random effects.
+* Fixed `tidy_stats_to_data_frame()` dropping the statistics of groups that also contain other groups, such as the number of observations per grouping factor of lme4 models.
 * Fixed the missing degrees of freedom of F-tests by `anova()` from the nlme package.
 
 ## Internal changes

@@ -50,3 +50,43 @@ test_that("tidy stats to data frame works", {
     aov_rows$group_name_2 == "P:K" & aov_rows$statistic_name == "p", ]
   expect_equal(npk_p_row$value, 0.8627521, tolerance = 1e-4)
 })
+
+test_that("statistics of groups that contain other groups are kept", {
+  x <- list(
+    analysis = list(
+      method = "Test",
+      statistics = list(list(name = "N", value = 1)),
+      groups = list(
+        list(
+          name = "A",
+          statistics = list(list(name = "N", value = 2)),
+          groups = list(
+            list(
+              name = "B",
+              statistics = list(
+                list(name = "M", symbol = "M", value = 3),
+                list(name = "SD", value = 4)
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+  df <- tidy_stats_to_data_frame(x)
+
+  expect_equal(df$value, 1:4)
+  expect_equal(df$statistic_name, c("N", "N", "M", "SD"))
+  expect_equal(df$group_name_1, c(NA, "A", "A", "A"))
+  expect_equal(df$group_name_2, c(NA, NA, "B", "B"))
+})
+
+test_that("the N per grouping factor of lme4 models is kept", {
+  skip_if_not_installed("lme4")
+
+  model <- lme4::lmer(Reaction ~ Days + (Days | Subject), lme4::sleepstudy)
+  df <- tidy_stats_to_data_frame(list(model = tidy_stats(model)))
+  n <- df$value[df$statistic_name == "N" & df$group_name_2 %in% "Subject"]
+
+  expect_equal(n, lme4::ngrps(model)[["Subject"]])
+})
