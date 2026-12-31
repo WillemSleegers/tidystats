@@ -56,11 +56,12 @@ expect_nlme_variances <- function(x, model, rows) {
   }
 }
 
-expect_estimates_group <- function(x, coefs) {
+expect_parameters_group <- function(x, coefs, name) {
   expect_gt(length(coefs), 0)
   expect_equal(group_names_of(x), names(coefs))
   for (i in seq_along(coefs)) {
-    expect_equal(find_value(x$groups[[i]], "estimate"), coefs[[i]])
+    expect_length(x$groups[[i]]$statistics, 1)
+    expect_equal(find_value(x$groups[[i]], name), coefs[[i]])
   }
 }
 
@@ -247,9 +248,10 @@ test_that("nlme lme correlation structure and variance function work", {
       "Fixed effects"
     )
   )
-  expect_estimates_group(
+  expect_parameters_group(
     find_group(result, "Correlation structure"),
-    coef(model$modelStruct$corStruct, unconstrained = FALSE)
+    coef(model$modelStruct$corStruct, unconstrained = FALSE),
+    "phi"
   )
 
   variances <- coef(
@@ -257,7 +259,9 @@ test_that("nlme lme correlation structure and variance function work", {
     unconstrained = FALSE, allCoef = TRUE
   )
   expect_equal(names(variances), c("Male", "Female"))
-  expect_estimates_group(find_group(result, "Variance function"), variances)
+  expect_parameters_group(
+    find_group(result, "Variance function"), variances, "SD ratio"
+  )
 })
 
 test_that("nlme lme works when the formula is a local variable", {
@@ -335,9 +339,10 @@ test_that("nlme gls works", {
   expect_correlations(
     find_group(result, "Correlations"), summary(model)$corBeta
   )
-  expect_estimates_group(
+  expect_parameters_group(
     find_group(result, "Correlation structure"),
-    coef(model$modelStruct$corStruct, unconstrained = FALSE)
+    coef(model$modelStruct$corStruct, unconstrained = FALSE),
+    "phi"
   )
 })
 
@@ -357,12 +362,105 @@ test_that("nlme gls with a general correlation structure works", {
   for (group in groups) {
     digits <- regmatches(group$name, gregexpr("[0-9]", group$name))[[1]]
     pair <- as.numeric(digits)
-    expect_equal(find_value(group, "estimate"), m[pair[1], pair[2]])
+    expect_equal(find_value(group, "correlation"), m[pair[1], pair[2]])
+    expect_equal(group$statistics[[1]]$symbol, "r")
   }
 
-  expect_estimates_group(
+  expect_parameters_group(
     find_group(result, "Variance function"),
-    coef(model$modelStruct$varStruct, unconstrained = FALSE, allCoef = TRUE)
+    coef(model$modelStruct$varStruct, unconstrained = FALSE, allCoef = TRUE),
+    "SD ratio"
+  )
+})
+
+test_that("nlme correlation structure parameters are named", {
+  skip_if_not_installed("nlme")
+
+  # The names, symbols, and subscripts of the parameters
+  labels <- function(structure) {
+    structure <- nlme::Initialize(structure, data = nlme::Orthodont)
+    group <- nlme_structure_group(
+      "Correlation structure", nlme_correlation_parameters(structure)
+    )[[1]]
+    statistics <- lapply(group$groups, function(x) x$statistics[[1]])
+    expect_equal(
+      vapply(statistics, function(x) x$value, numeric(1)),
+      as.vector(coef(structure, unconstrained = FALSE))
+    )
+    vapply(statistics, function(x) {
+      paste(c(x$name, x$symbol, x$subscript), collapse = " ")
+    }, character(1))
+  }
+
+  phi <- intToUtf8(0x03c6)
+  rho <- intToUtf8(0x03c1)
+  theta <- intToUtf8(0x03b8)
+  form <- ~ 1 | Subject
+
+  expect_equal(labels(nlme::corAR1(.1, form)), paste("phi", phi))
+  expect_equal(labels(nlme::corCAR1(.1, ~ age | Subject)), paste("phi", phi))
+  expect_equal(labels(nlme::corCompSymm(.1, form)), paste("rho", rho))
+  expect_equal(
+    labels(nlme::corARMA(c(.1, .2, .3), form, p = 2, q = 1)),
+    c(paste("phi", phi, 1:2), paste("theta", theta, 1))
+  )
+  expect_equal(
+    labels(nlme::corExp(c(3, .1), ~ age | Subject, nugget = TRUE)),
+    c("range", "nugget")
+  )
+  expect_equal(labels(nlme::corSymm(1:6 / 20, form)), rep("correlation r", 6))
+  expect_equal(
+    labels(nlme::corNatural(1:6 / 20, form)), rep("correlation r", 6)
+  )
+})
+
+test_that("nlme variance function parameters are named", {
+  skip_if_not_installed("nlme")
+
+  # A named vector with the values, e.g., "Male: power"
+  parameters <- function(structure) {
+    structure <- nlme::Initialize(structure, data = nlme::Orthodont)
+    group <- nlme_structure_group(
+      "Variance function", nlme_variance_parameters(structure)
+    )[[1]]
+    unlist(lapply(group$groups, function(x) {
+      stats::setNames(
+        vapply(x$statistics, function(y) y$value, numeric(1)),
+        paste0(x$name, ": ", vapply(x$statistics, function(y) y$name, ""))
+      )
+    }))
+  }
+
+  expect_equal(
+    parameters(nlme::varIdent(c(Female = .5), ~ 1 | Sex)),
+    c("Male: SD ratio" = 1, "Female: SD ratio" = .5)
+  )
+  expect_equal(
+    parameters(nlme::varPower(.3, ~age)), c("power: power" = .3)
+  )
+  expect_equal(
+    parameters(nlme::varExp(c(Male = .1, Female = .2), ~ age | Sex)),
+    c("Male: exponent" = .1, "Female: exponent" = .2)
+  )
+  expect_equal(
+    parameters(nlme::varConstPower(2, .3, ~age)),
+    c("const: constant" = 2, "power: power" = .3)
+  )
+  expect_equal(
+    parameters(nlme::varConstPower(
+      c(Male = 1, Female = 2), c(Male = .3, Female = .4), ~ age | Sex
+    )),
+    c(
+      "Male: constant" = 1, "Male: power" = .3,
+      "Female: constant" = 2, "Female: power" = .4
+    )
+  )
+  expect_equal(
+    parameters(nlme::varComb(
+      nlme::varIdent(c(Female = .5), ~ 1 | Sex), nlme::varFixed(~age),
+      nlme::varExp(.1, ~age)
+    )),
+    c("A.Male: SD ratio" = 1, "A.Female: SD ratio" = .5, "C.expon: exponent" = .1)
   )
 })
 

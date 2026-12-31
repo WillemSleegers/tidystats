@@ -608,7 +608,8 @@
             "name": "Phi",
             "statistics": [
               {
-                "name": "estimate",
+                "name": "phi",
+                "symbol": "φ",
                 "value": 0.077003
               }
             ]
@@ -622,7 +623,7 @@
             "name": "Male",
             "statistics": [
               {
-                "name": "estimate",
+                "name": "SD ratio",
                 "value": 1
               }
             ]
@@ -631,7 +632,7 @@
             "name": "Female",
             "statistics": [
               {
-                "name": "estimate",
+                "name": "SD ratio",
                 "value": 0.461693
               }
             ]
@@ -1839,7 +1840,8 @@
             "name": "Phi",
             "statistics": [
               {
-                "name": "estimate",
+                "name": "phi",
+                "symbol": "φ",
                 "value": 0.753208
               }
             ]
@@ -2028,7 +2030,8 @@
             "name": "Phi",
             "statistics": [
               {
-                "name": "estimate",
+                "name": "phi",
+                "symbol": "φ",
                 "value": 0.763348
               }
             ]
@@ -2042,7 +2045,7 @@
             "name": "power",
             "statistics": [
               {
-                "name": "estimate",
+                "name": "power",
                 "value": -0.383808
               }
             ]
@@ -2231,7 +2234,7 @@
             "name": "power",
             "statistics": [
               {
-                "name": "estimate",
+                "name": "power",
                 "value": 0.881544
               }
             ]

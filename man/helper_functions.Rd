@@ -22,7 +22,7 @@ add_statistic(
 
 symbol(
   x = c("alpha", "chi_squared", "delta", "guttmans_lambda", "K_squared", "lambda",
-    "p_hat", "R_squared", "sigma", "t_squared", "tau")
+    "p_hat", "phi", "rho", "R_squared", "sigma", "t_squared", "tau", "theta")
 )
 }
 \arguments{

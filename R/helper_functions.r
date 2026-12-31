@@ -148,10 +148,13 @@ symbol <- function(
       "K_squared",
       "lambda",
       "p_hat",
+      "phi",
+      "rho",
       "R_squared",
       "sigma",
       "t_squared",
-      "tau"
+      "tau",
+      "theta"
     )) {
   symbols <- c(
     "alpha"          = intToUtf8(0x03b1),
@@ -161,11 +164,14 @@ symbol <- function(
     "K_squared"      = paste0("K", intToUtf8(0x00b2)),
     "lambda"         = intToUtf8(0x03bb),
     "p_hat"          = paste0("p", intToUtf8(0x0302)),
+    "phi"            = intToUtf8(0x03c6),
+    "rho"            = intToUtf8(0x03c1),
     "R_hat"          = paste0("R", intToUtf8(0x0302)),
     "R_squared"      = paste0("R", intToUtf8(0x00b2)),
     "sigma"          = intToUtf8(0x03a3),
     "t_squared"      = paste0("t", intToUtf8(0x00b2)),
-    "tau"            = intToUtf8(0x03c4)
+    "tau"            = intToUtf8(0x03c4),
+    "theta"          = intToUtf8(0x03b8)
   )
   unname(symbols[x])
 }

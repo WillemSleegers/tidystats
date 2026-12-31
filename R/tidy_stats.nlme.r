@@ -298,43 +298,123 @@ nlme_structure_groups <- function(x) {
   var_struct <- x$modelStruct$varStruct
 
   if (!is.null(cor_struct)) {
-    coefs <- stats::coef(cor_struct, unconstrained = FALSE)
-
-    # The correlations of corSymm() don't have names. Use the same names as
-    # intervals(), i.e., cor(1,2), cor(1,3), and so on.
-    if (is.null(names(coefs)) && length(coefs) > 0) {
-      n <- (1 + sqrt(1 + 8 * length(coefs))) / 2
-      pairs <- which(lower.tri(diag(n)), arr.ind = TRUE)
-      names(coefs) <- paste0("cor(", pairs[, "col"], ",", pairs[, "row"], ")")
-    }
-
-    groups <- append(
-      groups, nlme_structure_group("Correlation structure", coefs)
-    )
+    groups <- append(groups, nlme_structure_group(
+      "Correlation structure", nlme_correlation_parameters(cor_struct)
+    ))
   }
 
   if (!is.null(var_struct)) {
-    # Include the parameters that are fixed (e.g., the reference group), because
-    # nlme prints them as well
-    coefs <- stats::coef(var_struct, unconstrained = FALSE, allCoef = TRUE)
-
-    groups <- append(groups, nlme_structure_group("Variance function", coefs))
+    groups <- append(groups, nlme_structure_group(
+      "Variance function", nlme_variance_parameters(var_struct)
+    ))
   }
 
   return(groups)
 }
 
-nlme_structure_group <- function(name, coefs) {
-  # Some structures don't have parameters (e.g., varFixed())
+# Returns a data frame with the parameters of a correlation structure
+nlme_correlation_parameters <- function(x) {
+  coefs <- stats::coef(x, unconstrained = FALSE)
+
   if (length(coefs) == 0) {
+    return(NULL)
+  }
+
+  # The correlations of corSymm() don't have names. Use the same names as
+  # intervals(), i.e., cor(1,2), cor(1,3), and so on.
+  if (is.null(names(coefs))) {
+    n <- (1 + sqrt(1 + 8 * length(coefs))) / 2
+    pairs <- which(lower.tri(diag(n)), arr.ind = TRUE)
+    names(coefs) <- paste0("cor(", pairs[, "col"], ",", pairs[, "row"], ")")
+  }
+
+  parameters <- data.frame(
+    group = names(coefs),
+    name = tolower(sub("[0-9]+$", "", names(coefs))),
+    # The order of the parameters of corARMA(), e.g., the 1 in Phi1
+    subscript = ifelse(
+      grepl("^(Phi|Theta)[0-9]+$", names(coefs)),
+      sub("^[A-Za-z]+", "", names(coefs)),
+      NA
+    ),
+    value = unname(coefs)
+  )
+  parameters$name[startsWith(names(coefs), "cor(")] <- "correlation"
+
+  return(parameters)
+}
+
+# Returns a data frame with the parameters of a variance function. This includes
+# the parameters that are fixed (e.g., the reference group), because nlme prints
+# them as well.
+nlme_variance_parameters <- function(x) {
+  if (inherits(x, "varComb")) {
+    # Name the parameters like nlme does (e.g., "A.Male")
+    parameters <- lapply(names(x), function(name) {
+      component <- nlme_variance_parameters(x[[name]])
+      if (!is.null(component)) {
+        component$group <- paste(name, component$group, sep = ".")
+      }
+      component
+    })
+
+    return(do.call(rbind, parameters))
+  }
+
+  coefs <- stats::coef(x, unconstrained = FALSE, allCoef = TRUE)
+
+  # Some variance functions don't have parameters (e.g., varFixed())
+  if (length(coefs) == 0) {
+    return(NULL)
+  }
+
+  if (is.matrix(coefs)) {
+    # Functions with two parameters have a column for each group, if there are
+    # any
+    group <- rep(colnames(coefs), each = nrow(coefs))
+    name <- rep(rownames(coefs), times = ncol(coefs))
+  } else {
+    group <- names(coefs)
+    name <- switch(class(x)[1],
+      varIdent = "SD ratio",
+      varPower = "power",
+      varExp = "exponent",
+      names(coefs)
+    )
+  }
+
+  name[name == "const"] <- "constant"
+  name[name == "prop"] <- "proportion"
+
+  return(data.frame(
+    group = group, name = name, subscript = NA, value = as.vector(coefs)
+  ))
+}
+
+nlme_structure_group <- function(name, parameters) {
+  if (is.null(parameters)) {
     return(list())
   }
 
   groups <- list(name = name)
 
-  for (i in seq_along(coefs)) {
-    group <- list(name = names(coefs)[i])
-    group$statistics <- add_statistic(list(), "estimate", coefs[[i]])
+  for (group_name in unique(parameters$group)) {
+    group <- list(name = group_name, statistics = list())
+
+    for (i in which(parameters$group == group_name)) {
+      parameter <- parameters$name[i]
+
+      group$statistics <- add_statistic(
+        group$statistics, parameter, parameters$value[i],
+        symbol = switch(parameter,
+          correlation = "r",
+          phi = symbol("phi"),
+          rho = symbol("rho"),
+          theta = symbol("theta")
+        ),
+        subscript = parameters$subscript[i]
+      )
+    }
 
     groups$groups <- append(groups$groups, list(group))
   }
