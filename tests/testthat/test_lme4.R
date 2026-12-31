@@ -58,6 +58,29 @@ test_that("lme4 slopes works", {
   }
 })
 
+test_that("lme4 random effects are all extracted", {
+  skip_if_not_installed("lme4")
+  skip_if_not_installed("nlme")
+
+  # Multiple random effects and multiple grouping factors
+  model <- lme4::lmer(
+    pixel ~ day + (1 | Side:Dog) + (day | Dog),
+    data = nlme::Pixel
+  )
+  expect_lmer_random_effects(tidy_stats(model), model)
+
+  # More than one correlation. The fit is singular, which doesn't matter here.
+  model <- suppressWarnings(suppressMessages(lme4::lmer(
+    score ~ Machine + (Machine | Worker),
+    data = nlme::Machines
+  )))
+  expect_lmer_random_effects(tidy_stats(model), model)
+
+  # Uncorrelated random effects
+  model <- lme4::lmer(Reaction ~ Days + (Days || Subject), lme4::sleepstudy)
+  expect_lmer_random_effects(tidy_stats(model), model)
+})
+
 # anova.merMod() ----------------------------------------------------------
 
 test_that("lme4 anova works", {

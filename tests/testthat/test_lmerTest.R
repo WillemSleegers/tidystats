@@ -64,6 +64,29 @@ test_that("lmerTest ML fixed effects are correctly extracted", {
   }
 })
 
+test_that("lmerTest random effects are all extracted", {
+  skip_if_not_installed("lmerTest")
+  skip_if_not_installed("nlme")
+
+  # Multiple random effects and multiple grouping factors
+  model <- lmerTest::lmer(
+    pixel ~ day + (1 | Side:Dog) + (day | Dog),
+    data = nlme::Pixel
+  )
+  expect_lmer_random_effects(tidy_stats(model), model)
+
+  # More than one correlation. The fit is singular, which doesn't matter here.
+  model <- suppressWarnings(suppressMessages(lmerTest::lmer(
+    score ~ Machine + (Machine | Worker),
+    data = nlme::Machines
+  )))
+  expect_lmer_random_effects(tidy_stats(model), model)
+
+  # Uncorrelated random effects
+  model <- lmerTest::lmer(Reaction ~ Days + (Days || Subject), lme4::sleepstudy)
+  expect_lmer_random_effects(tidy_stats(model), model)
+})
+
 # anova.merMod() ----------------------------------------------------------
 
 test_that("lmerTest anova (Satterthwaite) extracts correct statistics", {

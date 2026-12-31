@@ -51,7 +51,7 @@ tidy_stats.lmerMod <- function(x, args = NULL) {
   varcor <- summary$varcor
 
   # Loop over the groups
-  for (i in seq_along(length(varcor))) {
+  for (i in seq_along(varcor)) {
     # Create lists for the group
     group_RE_group <- list(name = names(varcor)[i])
     group_RE_variances <- list(name = "Variances")
@@ -72,7 +72,7 @@ tidy_stats.lmerMod <- function(x, args = NULL) {
     SDs <- attr(varcor[[i]], "stddev")
 
     # Loop over variances in the group
-    for (j in seq_along(length(SDs))) {
+    for (j in seq_along(SDs)) {
       group_RE_group_variance <- list(name = names(SDs)[j])
 
       # Extract statistics
@@ -116,8 +116,8 @@ tidy_stats.lmerMod <- function(x, args = NULL) {
       # Loop over the correlations
       for (j in seq_len(nrow(cors))) {
         names <- list(
-          list(name = cors$name1[i]),
-          list(name = cors$name2[i])
+          list(name = cors$name1[j]),
+          list(name = cors$name2[j])
         )
         group_RE_correlation <- list(names = names)
 
@@ -314,7 +314,7 @@ tidy_stats.lmerModLmerTest <- function(x, args = NULL) {
 
   varcor <- summary$varcor
 
-  for (i in seq_len(length(varcor))) {
+  for (i in seq_along(varcor)) {
     group_RE_group <- list(name = names(varcor)[i])
     group_RE_variances <- list(name = "Variances")
 
@@ -334,7 +334,7 @@ tidy_stats.lmerModLmerTest <- function(x, args = NULL) {
     SDs <- attr(varcor[[i]], "stddev")
 
     # Loop over variances in the group
-    for (j in seq_along(length(SDs))) {
+    for (j in seq_along(SDs)) {
       group_RE_group_variance <- list(name = names(SDs)[j])
 
       statistics <- list() |>
@@ -362,8 +362,8 @@ tidy_stats.lmerModLmerTest <- function(x, args = NULL) {
 
       for (j in seq_len(nrow(cors))) {
         names <- list(
-          list(name = cors$name1[i]),
-          list(name = cors$name2[i])
+          list(name = cors$name1[j]),
+          list(name = cors$name2[j])
         )
         group_RE_correlation <- list(names = names)
 
